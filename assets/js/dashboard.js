@@ -383,6 +383,27 @@ ${n.also?.length ? `<details class="more-src"><summary>+${n.also.length} nguồn
   observeReveal(document);
   requestAnimationFrame(() => $("hero").classList.add("play"));
 
+  /* Favicon động: có tin mới kể từ lần ghé trước thì favicon hiện chấm đỏ và tiêu đề tab có số "(N)".
+     Khi người dùng nhìn thấy tab vài giây thì trở lại bình thường. */
+  const fav = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  const newest = MAIN[0]?.published;
+  if (newest) {
+    let seen = null;
+    try { seen = localStorage.getItem("seo-last-seen"); localStorage.setItem("seo-last-seen", newest); } catch (e) {}
+    const fresh = seen ? MAIN.filter(n => n.published > seen).length : 0;
+    if (fresh && fav && fav.dataset.new) {
+      const base = document.title, orig = fav.getAttribute("href");
+      fav.setAttribute("href", fav.dataset.new);
+      document.title = `(${fresh > 99 ? "99+" : fresh}) ${base}`;
+      const clear = () => {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", clear);
+        setTimeout(() => { fav.setAttribute("href", orig); document.title = base; }, 5000);
+      };
+      clear(); document.addEventListener("visibilitychange", clear);
+    }
+  }
+
   render();
 }
 
