@@ -1,4 +1,4 @@
-# Bản tin SEO (seo-dashboard)
+# Serpbeat (seo-dashboard)
 
 Dashboard tổng hợp tin SEO mới nhất (tiếng Anh + tiếng Việt), tự cập nhật mỗi 2 giờ bằng GitHub Actions và chạy miễn phí trên GitHub Pages.
 

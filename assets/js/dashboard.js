@@ -1,4 +1,4 @@
-/* Bản tin SEO – đọc data/news.json, data/status.json, data/kb.json rồi vẽ giao diện.
+/* Serpbeat – đọc data/news.json, data/status.json, data/kb.json rồi vẽ giao diện.
    Không thư viện ngoài. Mọi chuỗi từ dữ liệu đều đi qua esc() trước khi chèn vào HTML.
    CSP không cho thuộc tính style nội tuyến, nên mọi giá trị động (độ rộng thanh, thứ tự animation)
    được đặt qua CSSOM bằng applyVars(). */

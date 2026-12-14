@@ -1,15 +1,16 @@
 ---
 layout: default
 title: Blog
+description: Blog của Serpbeat, ghi chú và phân tích về SEO, cập nhật thuật toán Google và kinh nghiệm tối ưu website.
 ---
 
 <section class="hero">
-  <h1>Test Blog</h1>
-  <p>A clean starter site powered by Jekyll and deployed through GitHub Pages.</p>
+  <h1>Blog Serpbeat</h1>
+  <p>Ghi chú và phân tích về SEO, bên cạnh dòng tin tự động.</p>
 </section>
 
 <section>
-  <h2>Latest posts</h2>
+  <h2>Bài viết mới</h2>
 
   <ul class="post-list">
     {% for post in site.posts %}

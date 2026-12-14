@@ -1,5 +1,19 @@
-title: Test Blog
-description: A basic Jekyll static site deployed with GitHub Pages.
+title: Serpbeat
+tagline: Tin tức SEO mới nhất, cập nhật mỗi 2 giờ
+description: Serpbeat tổng hợp tin tức SEO mới nhất từ các nguồn uy tín như Google Search Central, Search Engine Journal, Ahrefs, Moz. Tự cập nhật mỗi 2 giờ.
+locale: vi_VN
+logo: /assets/favicon/icon-512.png
+social:
+  name: Serpbeat
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/brand/serpbeat-og.png
+        width: 1200
+        height: 630
+        alt: "Serpbeat: mọi biến động SEO, gom về một trang"
 url: "https://bathanhn3.github.io"
 baseurl: "/seo-dashboard"
 lang: vi
@@ -10,6 +24,7 @@ permalink: /posts/:title/
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude:
   - Gemfile
