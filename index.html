@@ -12,61 +12,88 @@ description: Tổng hợp tin tức SEO mới nhất từ các nguồn uy tín, 
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {% seo %}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }} – Blog" href="{{ '/feed.xml' | relative_url }}">
+<script src="{{ '/assets/js/boot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap">
+<!-- Newsreader (tiêu đề), Be Vietnam Pro (chữ thân), JetBrains Mono (nhãn, số liệu): đều có bộ ký tự tiếng Việt -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&amp;family=Newsreader:opsz,wght@6..72,500;6..72,700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/dashboard.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script src="{{ '/assets/js/dashboard.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body data-news="{{ '/data/news.json' | relative_url }}" data-status="{{ '/data/status.json' | relative_url }}" data-kb="{{ '/data/kb.json' | relative_url }}">
-<header>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#fh">Bỏ qua tới danh sách tin</a>
+<header id="top">
   <div class="wrap bar">
-    <a class="logo" href="#tin-moi" aria-label="Bản tin SEO, về đầu trang">
+    <a class="logo" href="#tin-moi" aria-label="Bản tin SEO, về danh sách tin">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#00a862"/><rect x="7" y="17" width="4" height="6" rx="1" fill="#fff"/><rect x="13" y="12" width="4" height="11" rx="1" fill="#fff"/><rect x="19" y="7" width="4" height="16" rx="1" fill="#ffd23f"/></svg>
       Bản tin SEO
     </a>
     <nav aria-label="Mục chính">
-      <a href="#tin-moi" class="on">Tin mới</a>
+      <a href="#tin-moi" class="on" aria-current="true">Tin mới</a>
       <a href="#kien-thuc">Kiến thức SEO</a>
       <a href="#nguon">Nguồn tin</a>
       <a href="{{ '/blog/' | relative_url }}">Blog</a>
     </nav>
-    <label class="search">
+    <div class="search" role="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm tin: core update, AI Overviews, schema…" aria-label="Tìm kiếm tin tức" autocomplete="off">
-    </label>
-    <button class="theme" id="theme" type="button" aria-label="Đổi chế độ sáng/tối"></button>
-    <p class="updated" id="updated">Đang tải dữ liệu…</p>
+      <input id="q" type="search" placeholder="Tìm tin: core update, AI Overviews…" aria-label="Tìm kiếm tin tức (không cần gõ dấu, phím tắt /)" autocomplete="off">
+      <span class="kbd" aria-hidden="true">/</span>
+      <button type="button" class="qclear" id="qclear" aria-label="Xoá từ khoá tìm kiếm" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <button class="theme" id="theme" type="button"></button>
   </div>
 </header>
 
-<section class="hero" aria-label="Tin nổi bật">
+<section class="mast" aria-labelledby="mh">
   <div class="wrap">
-    <div id="lead"></div>
-    <div class="tally">
+    <div class="mastmeta"><span class="mono" id="today">Bản tin SEO</span><p class="updated" id="updated">Đang tải dữ liệu…</p></div>
+    <h1 class="masthead" id="mh"><span class="ln"><span>Mọi biến động SEO,</span></span><span class="ln"><span>gom về <em>một trang</em>.</span></span></h1>
+    <dl class="stats" id="stats"></dl>
+  </div>
+  <div class="ticker" id="ticker" role="region" aria-label="Tin mới chạy chữ" hidden>
+    <div class="wrap tkwrap">
+      <span class="tklabel mono"><span class="live" aria-hidden="true"></span><span class="t">Mới cập nhật</span></span>
+      <div class="tkview"><div class="tktrack" id="tktrack"></div></div>
+      <button type="button" class="tkpause" id="tkpause" aria-pressed="false" aria-label="Tạm dừng chữ chạy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="hero" id="hero" aria-label="Tin nổi bật">
+  <div class="wrap">
+    <div id="lead"><p>Đang tải tin nổi bật…</p></div>
+    <div class="tally rv">
       <h2>Chủ đề trong 7 ngày qua</h2>
-      <p class="sub">Bấm một chủ đề để lọc danh sách tin</p>
+      <p class="sub">Bấm để lọc, chọn được nhiều chủ đề, bấm lại để bỏ</p>
       <div id="tally"></div>
     </div>
   </div>
 </section>
 
 <main class="wrap main" id="tin-moi">
-  <aside aria-label="Bộ lọc">
-    <h3>Chủ đề</h3>
-    <div class="chips" id="chips"></div>
-    <h3>Ngôn ngữ</h3>
-    <div class="chips" id="langs"></div>
-    <h3 id="nguon">Nguồn tin</h3>
-    <div class="srcact"><button type="button" id="srcAll">Chọn tất cả</button><button type="button" id="srcNone">Bỏ chọn</button></div>
-    <div class="src" id="srcs"></div>
-    <p class="note">Tin được lấy tự động từ RSS mỗi 2 giờ. Chủ đề gắn theo từ khoá trong tiêu đề và đoạn trích, không dùng AI. Chấm đỏ cạnh nguồn nghĩa là lần lấy tin gần nhất bị lỗi.</p>
+  <aside aria-label="Bộ lọc" id="aside">
+    <button type="button" class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fpanel"><span id="ftlabel">Bộ lọc</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="fpanel">
+      <h3 id="h-topic">Chủ đề <span>(chọn được nhiều)</span></h3>
+      <div class="chips" id="chips" role="group" aria-labelledby="h-topic" data-multi></div>
+      <h3 id="h-lang">Ngôn ngữ</h3>
+      <div class="chips" id="langs" role="group" aria-labelledby="h-lang"></div>
+      <div id="nguon">
+        <h3 id="h-src">Nguồn tin</h3>
+        <div class="srcact"><button type="button" id="srcAll">Chọn tất cả</button><button type="button" id="srcNone">Bỏ chọn tất cả</button></div>
+        <div class="src" id="srcs" role="group" aria-labelledby="h-src"></div>
+        <p class="srcwarn" id="srcwarn" hidden>Chưa chọn nguồn nào nên danh sách đang trống. Hãy chọn ít nhất một nguồn.</p>
+      </div>
+      <p class="note">Tin được lấy tự động từ RSS mỗi 2 giờ. Chủ đề gắn theo từ khoá trong tiêu đề và đoạn trích, không dùng AI. Nguồn có nhãn <b>Lỗi</b> nghĩa là lần lấy tin gần nhất không thành công, lý do ghi ngay bên dưới tên nguồn.</p>
+      <button type="button" class="fapply" id="fapply">Xem tin</button>
+    </div>
   </aside>
   <section aria-labelledby="fh">
-    <div class="feedhead">
+    <div class="feedhead" data-reveal>
       <div>
-        <h2 id="fh">Tin mới nhất</h2>
-        <p id="count" aria-live="polite"></p>
+        <h2 id="fh" tabindex="-1">Tin mới nhất</h2>
+        <p id="count"></p>
       </div>
       <div class="tools">
         <div class="view" role="group" aria-label="Kiểu hiển thị">
@@ -79,14 +106,21 @@ description: Tổng hợp tin tức SEO mới nhất từ các nguồn uy tín, 
         </select>
       </div>
     </div>
-    <div id="feed"><div class="empty"><p>Đang tải tin…</p></div></div>
-    <div class="more" id="more"></div>
+    <div class="active" id="active" hidden></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <div id="feed" aria-busy="true">
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="sr">Đang tải tin…</p>
+    </div>
+    <div class="more"><button type="button" id="moreBtn" hidden></button></div>
   </section>
 </main>
 
 <section class="kb" id="kien-thuc" aria-labelledby="kbh">
   <div class="wrap">
-    <div class="kbhead">
+    <div class="kbhead" data-reveal>
       <h2 id="kbh">Kiến thức SEO</h2>
       <p>Các bài nền tảng được chọn lọc và xếp theo chủ đề để đọc lại khi cần. Phần này biên tập thủ công, không theo dòng tin.</p>
     </div>
@@ -95,9 +129,10 @@ description: Tổng hợp tin tức SEO mới nhất từ các nguồn uy tín, 
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>Tiêu đề và đoạn trích thuộc về nguồn gốc, mỗi tin dẫn link thẳng tới bài gốc.</span>
-    <span>Chạy miễn phí trên GitHub Pages · Dữ liệu từ RSS công khai · <a href="{{ '/blog/' | relative_url }}">Blog</a></span>
+  <div class="wrap"><p class="fbig" aria-hidden="true">Bản tin <span>SEO</span></p></div>
+  <div class="wrap fine">
+    <span>Tiêu đề và đoạn trích thuộc về nguồn gốc, mỗi tin dẫn link thẳng tới bài gốc.<br>Chạy miễn phí trên GitHub Pages · Dữ liệu từ RSS công khai · <a href="{{ '/blog/' | relative_url }}">Blog</a></span>
+    <a class="totop" href="#top">Lên đầu trang <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 <noscript><p class="wrap empty">Trang này cần bật JavaScript để hiển thị tin.</p></noscript>
