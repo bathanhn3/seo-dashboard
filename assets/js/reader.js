@@ -83,6 +83,7 @@ async function readArticle(n, my) {
   const doc = new DOMParser().parseFromString(j.html, "text/html");
   /* Không dùng <base> (CSP base-uri 'self' của trang chặn cả trong tài liệu DOMParser): tự đổi link tương đối thành tuyệt đối */
   fixLazy(doc);
+  doc.querySelectorAll('nav,[class*="breadcrumb" i],[id*="breadcrumb" i],[aria-label*="breadcrumb" i],[class*="share" i][class*="social" i]').forEach(el => el.remove());
   const pageUrl = j.url || n.url;
   doc.querySelectorAll("[href],[src]").forEach(el => ["href", "src"].forEach(k => {
     const v = el.getAttribute(k);
