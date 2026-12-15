@@ -51,6 +51,11 @@ jobs:
           SHEET_CSV_REDDIT: ${{ vars.SHEET_CSV_REDDIT }}
         run: python scripts/fetch_news.py
 
+      - name: Build community data
+        if: ${{ !inputs.skip_fetch }}
+        continue-on-error: true   # lỗi ở đây không chặn tin tức; trang Cộng đồng giữ dữ liệu cũ
+        run: python scripts/build_community.py
+
       - name: Commit data if changed
         if: ${{ !inputs.skip_fetch }}
         run: |

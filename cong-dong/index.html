@@ -1,0 +1,125 @@
+---
+layout: null
+title: Cộng đồng SEO
+description: Serpbeat theo dõi BlackHatWorld, Reddit và các diễn đàn SEO theo nhóm từ khoá. Xem chủ đề đang nóng lên, vấn đề khách hàng hay gặp và ý tưởng content mới.
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.reddit.com; frame-src https://embed.reddit.com; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{% seo %}
+{% include favicon.html %}
+<script src="{{ '/assets/js/boot.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&amp;family=Newsreader:opsz,wght@6..72,500;6..72,700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/dashboard.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/community.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/js/reader.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/community.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body class="cm" data-community="{{ '/data/community.json' | relative_url }}" data-status="{{ '/data/status.json' | relative_url }}" data-reader-proxy="{{ site.reader_proxy }}">
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#fh">Bỏ qua tới danh sách thread</a>
+<header id="top">
+  <div class="wrap bar">
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Serpbeat, về trang tin">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b0b10"/><path d="M10.51 23.73Q8.87 23.73 7.65 23.21Q6.43 22.69 5.74 21.77Q5.05 20.85 5 19.6H8.25Q8.3 20.28 8.91 20.69Q9.52 21.11 10.51 21.11H11.66Q12.85 21.11 13.45 20.64Q14.05 20.17 14.05 19.37Q14.05 18.61 13.51 18.18Q12.98 17.75 11.86 17.62L10.1 17.36Q7.65 17.03 6.51 16.06Q5.36 15.1 5.36 13.18Q5.36 11.18 6.72 10.07Q8.07 8.97 10.69 8.97H11.68Q14.07 8.97 15.5 10.03Q16.93 11.1 17.04 12.89H13.79Q13.71 12.32 13.15 11.96Q12.59 11.59 11.68 11.59H10.69Q9.58 11.59 9.07 12Q8.56 12.4 8.56 13.18Q8.56 13.91 9 14.26Q9.45 14.61 10.43 14.76L12.28 15.02Q14.83 15.39 16.04 16.39Q17.25 17.39 17.25 19.34Q17.25 21.42 15.83 22.58Q14.41 23.73 11.66 23.73Z" fill="#fff"/><rect class="cur" x="19.25" y="20.13" width="7.4" height="3.6" fill="#2fe08f"/></svg>
+      <span class="wm">serpbeat<i class="cur" aria-hidden="true"></i></span>
+    </a>
+    <nav aria-label="Mục chính">
+      <a href="{{ '/' | relative_url }}">Tin mới</a>
+      <a href="{{ '/cong-dong/' | relative_url }}" class="on" aria-current="page">Cộng đồng</a>
+      <a href="{{ '/' | relative_url }}#kien-thuc">Kiến thức SEO</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    </nav>
+    <div class="search" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm thread: suspended, parasite…" aria-label="Tìm thread (không cần gõ dấu, phím tắt /)" autocomplete="off">
+      <span class="kbd" aria-hidden="true">/</span>
+      <button type="button" class="qclear" id="qclear" aria-label="Xoá từ khoá tìm kiếm" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <button class="theme" id="theme" type="button"></button>
+  </div>
+</header>
+
+<section class="mast" aria-labelledby="mh">
+  <div class="wrap">
+    <div class="mastmeta"><span class="mono" id="today">Serpbeat · Cộng đồng</span><p class="updated" id="updated">Đang tải dữ liệu…</p></div>
+    <h1 class="masthead" id="mh"><span class="ln"><span>Cộng đồng SEO</span></span><span class="ln"><span>đang bàn <em>chuyện gì</em>.</span></span></h1>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</section>
+
+<section class="trend" aria-labelledby="th">
+  <div class="wrap">
+    <div class="kbhead" data-reveal>
+      <h2 id="th">Xu hướng theo nhóm</h2>
+      <p id="tsub">Số thread mỗi nhóm trong 7 ngày qua so với 7 ngày trước đó, cột nhỏ là 8 tuần gần nhất. Bấm một nhóm để lọc danh sách bên dưới.</p>
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="rising" id="rising"></div>
+  </div>
+</section>
+
+<main class="wrap main" id="threads">
+  <aside aria-label="Bộ lọc" id="aside">
+    <button type="button" class="ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fpanel"><span id="ftlabel">Bộ lọc</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="fpanel">
+      <h3 id="h-sig">Loại thread</h3>
+      <div class="chips" id="sigs" role="group" aria-labelledby="h-sig"></div>
+      <h3 id="h-grp">Nhóm <span>(chọn được nhiều)</span></h3>
+      <div class="chips" id="grps" role="group" aria-labelledby="h-grp"></div>
+      <h3 id="h-days">Thời gian</h3>
+      <div class="chips" id="days" role="group" aria-labelledby="h-days"></div>
+      <h3 id="h-src">Diễn đàn</h3>
+      <div class="src" id="srcs" role="group" aria-labelledby="h-src"></div>
+      <label class="promo"><input type="checkbox" id="promo"> Hiện cả bài rao vặt</label>
+      <p class="note">Nhóm và nhãn được gắn theo từ khoá trong tiêu đề và đoạn trích, không dùng AI. Danh sách từ khoá nằm trong <code>config/community.yml</code> của repo. Chỉ có thread Google đã index nên thường trễ vài giờ, và không có số vote hay bình luận.</p>
+      <button type="button" class="fapply" id="fapply">Xem thread</button>
+    </div>
+    <section class="ideas" id="ideas" aria-labelledby="ih">
+      <h3 id="ih">Ý tưởng đã lưu <span id="icount"></span></h3>
+      <ol id="ilist"></ol>
+      <div class="iact" id="iact" hidden><button type="button" id="icsv">Xuất CSV</button><button type="button" id="iclear">Xoá hết</button></div>
+      <p class="note" id="inote">Bấm ☆ ở một thread để lưu làm ý tưởng content. Danh sách chỉ lưu trên trình duyệt này, xuất CSV để gửi team.</p>
+    </section>
+  </aside>
+  <section aria-labelledby="fh">
+    <div class="feedhead" data-reveal>
+      <div>
+        <h2 id="fh" tabindex="-1">Thread mới nhất</h2>
+        <p id="count"></p>
+      </div>
+      <div class="tools">
+        <div class="view" role="group" aria-label="Kiểu hiển thị">
+          <button type="button" data-view="full" aria-pressed="true">Đầy đủ</button>
+          <button type="button" data-view="compact" aria-pressed="false">Gọn</button>
+        </div>
+      </div>
+    </div>
+    <div class="active" id="active" hidden></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+    <div id="feed" aria-busy="true">
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="sr">Đang tải thread…</p>
+    </div>
+    <div class="more"><button type="button" id="moreBtn" hidden></button></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p class="fbig" aria-hidden="true">serpbeat<span class="cur"></span></p></div>
+  <div class="wrap fine">
+    <span>Chỉ lưu tiêu đề, link và đoạn trích ngắn, mỗi thread dẫn thẳng về diễn đàn gốc. Không chép nội dung bài.<br>Chạy miễn phí trên GitHub Pages · <a href="{{ '/' | relative_url }}">Tin mới</a> · <a href="{{ '/blog/' | relative_url }}">Blog</a></span>
+    <a class="totop" href="#top">Lên đầu trang <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<noscript><p class="wrap empty">Trang này cần bật JavaScript để hiển thị thread.</p></noscript>
+</body>
+</html>

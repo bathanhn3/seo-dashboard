@@ -12,7 +12,9 @@ Dashboard tổng hợp tin SEO mới nhất (tiếng Anh + tiếng Việt), tự
 ```
 GitHub Actions (cron mỗi 2 giờ, phút 17 UTC)
   └─ scripts/fetch_news.py: lấy RSS -> chuẩn hoá -> khử trùng -> gắn chủ đề
-       └─ ghi data/news.json + data/status.json -> commit (nếu đổi)
+       └─ ghi data/news.json + data/status.json
+  └─ scripts/build_community.py: lọc thread diễn đàn -> gắn nhóm/nhãn -> đếm xu hướng -> data/community.json
+       └─ commit data/ (nếu đổi)
             └─ bundle exec jekyll build (Jekyll 4.3) -> deploy GitHub Pages
 Trình duyệt tải data/*.json rồi vẽ giao diện (assets/js/dashboard.js)
 ```
@@ -21,6 +23,9 @@ Trình duyệt tải data/*.json rồi vẽ giao diện (assets/js/dashboard.js)
 |---|---|
 | `config/sources.yml` | Danh sách nguồn: bật/tắt, URL feed, ngôn ngữ, ưu tiên |
 | `config/topics.yml` | Từ điển chủ đề và luật "Quan trọng" (không dùng AI) |
+| `config/community.yml` | Nhóm từ khoá và nhãn (Vấn đề khách hàng, Ý tưởng content, Rao vặt) cho trang Cộng đồng |
+| `cong-dong/index.html` | Trang Cộng đồng: xu hướng diễn đàn theo nhóm, lọc thread, lưu ý tưởng content (`assets/js/community.js`) |
+| `data/community.json` | Thread diễn đàn đã gắn nhóm + số đếm theo tuần (Actions tạo) |
 | `scripts/` | Bộ lấy tin Python |
 | `data/news.json` | Tin trong 90 ngày gần nhất (Actions tạo) |
 | `data/status.json` | Tình trạng từng nguồn (Actions tạo) |
@@ -34,6 +39,8 @@ Trình duyệt tải data/*.json rồi vẽ giao diện (assets/js/dashboard.js)
 **Thêm/tắt nguồn:** sửa `config/sources.yml` (`enabled: true/false`). Không cần sửa code.
 
 **Sửa khu Kiến thức SEO:** sửa `data/kb.json` ngay trên GitHub. Mỗi bài là `["Tiêu đề", "Nguồn/ghi chú", "https://link"]`.
+
+**Sửa từ khoá trang Cộng đồng:** sửa `config/community.yml` (thêm nhóm, thêm từ khoá, đổi nhãn). Lần chạy kế tiếp áp dụng. Nguồn được tính là mọi nguồn có `kind: forum` hoặc `community` trong `sources.yml`.
 
 **Chạy cập nhật ngay:** tab Actions → *Update news & deploy* → *Run workflow*.
 

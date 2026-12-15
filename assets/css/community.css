@@ -1,0 +1,75 @@
+/* Serpbeat – phần riêng của trang Cộng đồng (dùng chung nền tảng với dashboard.css) */
+.cm .stats .hotg dd{font-size:clamp(20px,2.2vw,28px);line-height:1.15;padding-top:6px}
+
+/* ===== Xu hướng theo nhóm ===== */
+.trend{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:28px}
+.trend .wrap{padding-block:clamp(32px,4vw,56px)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "v s" "d s" "x x";align-items:end;gap:4px 12px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 14px;cursor:pointer;transition:transform .35s var(--ease),border-color .2s,box-shadow .35s var(--ease)}
+.tcard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gdeep) 50%,var(--line));box-shadow:0 18px 32px -26px rgba(0,0,0,.5)}
+.tcard[aria-pressed=true]{border-color:var(--gdeep);box-shadow:0 0 0 2px var(--gdeep) inset}
+.tcard[aria-pressed=true] .tn::before{content:"✓ ";color:var(--gdeep)}
+.tn{grid-area:n;font-weight:600;font-size:15px;line-height:1.3}
+.tv{grid-area:v;white-space:nowrap}
+.tv b{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tv small{color:var(--mute);font-size:13px}
+.dl{grid-area:d;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.dl.up{color:var(--gdeep)}.dl.down{color:var(--red)}.dl.na{color:var(--mute)}
+.spark{grid-area:s;align-self:end;fill:color-mix(in srgb,var(--gdeep) 35%,transparent)}
+.spark .cur{fill:var(--gdeep)}
+.td{grid-area:x;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.rising{margin-top:26px}
+.rising h3{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 10px}
+.rising h3 span{text-transform:none;letter-spacing:0;font-family:"Be Vietnam Pro",sans-serif;margin-left:6px}
+.rising .chips{margin:0}
+.rising .sub{margin:0;color:var(--mute);font-size:14px}
+.rterm b{font-family:var(--mono);font-weight:500;font-size:12px;margin-left:4px;color:var(--gdeep)}
+.rterm:hover b{color:inherit}
+
+/* ===== Danh sách thread ===== */
+.label.sig-problem{background:light-dark(#fde4e1,#3d1512);color:light-dark(#9b1c12,#ffb4ab)}
+.label.sig-idea{background:var(--mist);color:var(--gdeep)}
+.label.sig-promo{background:var(--line);color:var(--mute)}
+.item.prob::before{background:var(--red);transform:scaleY(1)}
+.au{color:var(--mute)}
+.save{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.save:hover{border-color:var(--warn)}
+.save .st{font-size:16px;line-height:1;color:var(--warn)}
+.save[aria-pressed=true]{background:var(--flag);border-color:var(--warn);color:var(--flagink)}
+#feed.compact .save .sl{display:none}
+#feed.compact .save{min-height:32px;padding:0 8px}
+.promo{display:flex;gap:10px;align-items:center;font-size:15px;min-height:36px;margin:-8px 0 0;cursor:pointer}
+.promo input{width:18px;height:18px;accent-color:var(--gdeep)}
+.note code{font-family:var(--mono);font-size:12.5px}
+
+/* ===== Ý tưởng đã lưu ===== */
+.ideas{margin-top:28px;padding-top:18px;border-top:3px double var(--ink)}
+.ideas h3:focus{outline:none}
+.ideas ol{list-style:none;margin:0;padding:0}
+.ideas li{position:relative;padding:8px 36px 8px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.ideas li a{text-decoration:none;font-weight:600}
+.ideas li a:hover{text-decoration:underline;color:var(--gdeep)}
+.ideas li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.irm{position:absolute;right:0;top:6px;width:32px;height:32px;border:0;border-radius:99px;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.irm:hover{color:var(--red);background:var(--mist)}
+.iact{display:flex;gap:16px;margin-top:8px}
+.iact[hidden]{display:none}
+.iact button{background:none;border:0;padding:6px 0;color:var(--gdeep);font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.iact button:hover{text-decoration:underline}
+.ideas .note[hidden]{display:none}
+
+@media(max-width:900px){
+ .ideas{border-top-width:1px}
+ aside:not(.fopen) .ideas{display:none}
+}
+@media(max-width:600px){
+ .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tcard{padding:12px;grid-template-areas:"n n" "v v" "d d" "s s";align-items:start}
+ .tn{font-size:14px}
+ .tv b{font-size:28px}
+ .dl{font-size:11.5px}
+ .spark{width:100%;height:24px}
+ .td{display:none}
+ .save .sl{display:none}
+}
+@media (pointer:coarse){.save,.iact button,.promo{min-height:44px}.irm{width:44px;height:44px;top:2px}}

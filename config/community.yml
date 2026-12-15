@@ -1,0 +1,235 @@
+# Trang "Cộng đồng": theo dõi diễn đàn (BHW, Reddit…) theo nhóm từ khoá, không dùng AI.
+# Thêm/bớt từ khoá ở đây là đủ, lần chạy tự động kế tiếp (mỗi 2 giờ) sẽ áp dụng.
+# Khớp theo ranh giới từ, không phân biệt hoa thường, so cả tiêu đề và đoạn trích.
+#
+# Nguồn được tính: mọi nguồn trong sources.yml có kind forum hoặc community.
+# Một thread có thể thuộc nhiều nhóm.
+
+groups:
+  - id: ads-account
+    name: Tài khoản quảng cáo
+    desc: Tài khoản Google/Facebook/TikTok Ads bị khoá, agency account, xác minh, thanh toán
+    keywords:
+      - google ads suspended
+      - ad account disabled
+      - ad account suspended
+      - ad account banned
+      - ad account restricted
+      - ads account
+      - ad account
+      - ad accounts
+      - agency account
+      - agency accounts
+      - agency ad account
+      - facebook agency account
+      - google ads account
+      - business manager
+      - circumventing systems
+      - advertiser verification
+      - policy violation
+      - unpaid balance
+      - spending limit
+      - whitelisted account
+  - id: media-buying
+    name: Media buying & Affiliate
+    desc: Chạy quảng cáo trả phí, affiliate, arbitrage, CPA
+    keywords:
+      - media buying
+      - media buyer
+      - google ads
+      - facebook ads
+      - meta ads
+      - tiktok ads
+      - bing ads
+      - ppc
+      - roas
+      - cpa
+      - cpc
+      - cpm
+      - affiliate
+      - affiliate marketing
+      - arbitrage
+      - landing page
+      - cloaking
+  - id: traffic-drop
+    name: Traffic tụt & Google update
+    desc: Mất traffic, tụt hạng, core update, phạt, deindex
+    keywords:
+      - traffic drop
+      - traffic dropped
+      - lost traffic
+      - losing traffic
+      - lost rankings
+      - rankings dropped
+      - ranking drop
+      - deindexed
+      - de-indexed
+      - core update
+      - google update
+      - spam update
+      - algorithm update
+      - helpful content
+      - manual action
+      - penalty
+      - penalized
+      - volatility
+  - id: parasite
+    name: Parasite SEO & expired domain
+    desc: Parasite SEO, site reputation abuse, expired domain, PBN
+    keywords:
+      - parasite seo
+      - parasite
+      - site reputation abuse
+      - expired domain
+      - expired domains
+      - aged domain
+      - pbn
+      - pbns
+  - id: links
+    name: Link building
+    desc: Backlink, guest post, digital PR, niche edit
+    keywords:
+      - link building
+      - backlink
+      - backlinks
+      - guest post
+      - guest posts
+      - guest posting
+      - digital pr
+      - niche edit
+      - niche edits
+      - link insertion
+      - outreach
+      - anchor text
+  - id: ai-search
+    name: AI & nội dung AI
+    desc: Nội dung AI, AI Overviews, ChatGPT, GEO/LLM
+    keywords:
+      - ai content
+      - ai overview
+      - ai overviews
+      - ai mode
+      - chatgpt
+      - gpt
+      - gemini
+      - claude
+      - perplexity
+      - llm
+      - llms
+      - geo
+      - ai search
+      - ai generated
+      - ai writing
+  - id: local
+    name: Local SEO & Maps
+    desc: Google Business Profile, Maps, review
+    keywords:
+      - local seo
+      - google business profile
+      - gbp
+      - gmb
+      - google maps
+      - map pack
+      - citations
+      - reviews
+  - id: indexing
+    name: Index & kỹ thuật
+    desc: Không index, crawl, Search Console, sitemap
+    keywords:
+      - indexing
+      - indexed
+      - not indexed
+      - index
+      - crawl
+      - crawled
+      - crawling
+      - search console
+      - gsc
+      - sitemap
+      - robots.txt
+      - canonical
+      - core web vitals
+
+# Nhãn tín hiệu gắn thêm cho từng thread.
+signals:
+  problem:
+    name: Vấn đề khách hàng
+    desc: Người đăng đang gặp sự cố, cần giúp
+    keywords:
+      - help
+      - need help
+      - suspended
+      - banned
+      - disabled
+      - restricted
+      - rejected
+      - dropped
+      - drop
+      - lost
+      - losing
+      - penalty
+      - penalized
+      - deindexed
+      - not indexed
+      - not working
+      - stopped working
+      - issue
+      - issues
+      - problem
+      - problems
+      - error
+      - stuck
+      - hacked
+      - scammed
+      - what happened
+      - any advice
+      - how to fix
+      - fix
+      - recover
+      - recovery
+  idea:
+    name: Ý tưởng content
+    desc: Câu hỏi và chủ đề hay được hỏi, viết bài trả lời được
+    # Chỉ xét tiêu đề. Ngoài từ khoá dưới đây, tiêu đề kết thúc bằng "?" hoặc mở đầu bằng từ để hỏi cũng tính.
+    question_starts: [how, what, why, which, when, where, who, is, are, does, do, did, can, could, should, would, will, has, have, anyone, any, best]
+    keywords:
+      - how to
+      - is it worth
+      - worth it
+      - anyone tried
+      - has anyone
+      - best way
+      - best tool
+      - best tools
+      - vs
+      - versus
+      - case study
+      - experience
+      - guide
+      - tips
+      - strategy
+  promo:
+    name: Rao vặt
+    desc: Bài chào bán dịch vụ, mặc định ẩn (chỉ xét tiêu đề)
+    keywords:
+      - wts
+      - for sale
+      - cheap
+      - discount
+      - coupon
+      - giveaway
+      - review copies
+      - pm me
+      - dm me
+      - telegram
+      - whatsapp
+      - hiring
+      - available now
+      - limited slots
+
+# "Từ khoá nổi lên": cụm từ trong tiêu đề xuất hiện nhiều trong 7 ngày qua hơn hẳn trung bình các tuần trước
+# (tối đa 4 tuần). Cần ít nhất 1 tuần dữ liệu trước đó mới tính.
+rising:
+  min_count: 3
+  max_terms: 12
+  stopwords: [a, an, the, and, or, but, if, of, to, in, on, for, with, at, by, from, about, as, into, is, are, was, were, be, been, it, its, this, that, these, those, i, me, my, we, our, you, your, he, she, they, them, their, what, which, who, how, why, when, where, can, could, should, would, will, do, does, did, done, has, have, had, any, anyone, some, all, more, most, new, best, get, getting, got, need, help, just, not, no, yes, so, than, then, there, here, now, still, really, very, much, many, way, ways, one, two, 2025, 2026, vs, im, its, dont, cant, whats, need, want, using, use, used, after, before, without, out, up, down, over, like, good, better, make, making, other, also, only, same, s, t, seo, google, website, websites, site, sites, actually, post, posts, blog, thread, guys, think, know, someone, people, anybody, worth, start, work, works, working]
