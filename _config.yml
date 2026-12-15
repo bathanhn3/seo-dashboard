@@ -19,6 +19,9 @@ baseurl: "/seo-dashboard"
 lang: vi
 timezone: Asia/Bangkok
 
+# Web app Apps Script tải bài cho khung đọc (relay/Reader.gs). Để trống thì khung đọc chỉ hiện đoạn trích + link gốc.
+reader_proxy: "https://script.google.com/macros/s/AKfycbz8aT3Avyibd6fHs5KN5pH5L0niDkiKGbMLH0aMGkPnU3fal3Z4HvVkm2x8RDlwhBxY/exec"
+
 permalink: /posts/:title/
 
 plugins:

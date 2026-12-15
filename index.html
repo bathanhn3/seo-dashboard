@@ -7,7 +7,7 @@ description: Serpbeat gom tin SEO mới nhất từ Google Search Central, Searc
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.reddit.com; frame-src https://embed.reddit.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {% seo %}
 {% include favicon.html %}
@@ -18,9 +18,10 @@ description: Serpbeat gom tin SEO mới nhất từ Google Search Central, Searc
 <!-- Newsreader (tiêu đề), Be Vietnam Pro (chữ thân), JetBrains Mono (nhãn, số liệu): đều có bộ ký tự tiếng Việt -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&amp;family=Newsreader:opsz,wght@6..72,500;6..72,700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
 <link rel="stylesheet" href="{{ '/assets/css/dashboard.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/js/reader.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/dashboard.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
-<body data-news="{{ '/data/news.json' | relative_url }}" data-status="{{ '/data/status.json' | relative_url }}" data-kb="{{ '/data/kb.json' | relative_url }}">
+<body data-news="{{ '/data/news.json' | relative_url }}" data-status="{{ '/data/status.json' | relative_url }}" data-kb="{{ '/data/kb.json' | relative_url }}" data-reader-proxy="{{ site.reader_proxy }}">
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#fh">Bỏ qua tới danh sách tin</a>
 <header id="top">
@@ -131,7 +132,7 @@ description: Serpbeat gom tin SEO mới nhất từ Google Search Central, Searc
 <footer>
   <div class="wrap"><p class="fbig" aria-hidden="true">serpbeat<span class="cur"></span></p></div>
   <div class="wrap fine">
-    <span>Tiêu đề và đoạn trích thuộc về nguồn gốc, mỗi tin dẫn link thẳng tới bài gốc.<br>Chạy miễn phí trên GitHub Pages · Dữ liệu từ RSS công khai · <a href="{{ '/blog/' | relative_url }}">Blog</a></span>
+    <span>Tiêu đề và đoạn trích thuộc về nguồn gốc, mỗi tin dẫn link thẳng tới bài gốc. Khung đọc tải bài trực tiếp từ trang gốc lúc bạn mở, không lưu lại.<br>Chạy miễn phí trên GitHub Pages · Dữ liệu từ RSS công khai · <a href="{{ '/blog/' | relative_url }}">Blog</a></span>
     <a class="totop" href="#top">Lên đầu trang <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
