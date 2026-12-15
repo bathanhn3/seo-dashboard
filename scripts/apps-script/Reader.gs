@@ -4,7 +4,8 @@
  * Dashboard gọi: <WEB_APP_URL>?url=<link bài>  ->  JSON {ok, status, url, html}
  * - Chỉ nhận link từ các trang trong READER_HOSTS (để người lạ không dùng làm proxy tự do).
  * - Không lưu gì: tải lúc được gọi, trả HTML đã bỏ script/style, rồi thôi.
- * - Trang chặn máy chủ Google (Cloudflare: BHW, Search Engine Land) sẽ trả status 403, dashboard tự hiện link gốc.
+ * - BHW chặn máy chủ Google (Cloudflare) nên trả 403, dashboard tự hiện link gốc.
+ * - Search Engine Land cũng chặn, nên lấy phần đầu bài từ RSS đã có trong tab "sel" của Sheet (kind: 'feed').
  */
 const READER_HOSTS = [
   'developers.google.com', 'status.search.google.com', 'blog.google',
@@ -16,6 +17,8 @@ const READER_MAX = 1500000; // ký tự HTML tối đa trả về
 function doGet(e) {
   let url = String((e && e.parameter && e.parameter.url) || '');
   if (!readerAllowed_(url)) return readerOut_({ ok: false, status: 400, error: 'host_not_allowed' });
+  // Search Engine Land chặn máy chủ Google, nhưng RSS của họ (đã có trong tab "sel" nhờ IMPORTFEED) chứa phần đầu bài
+  if (/^https:\/\/(www\.)?searchengineland\.com\//i.test(url)) return readerFromSheet_('sel', url);
   try {
     let res, code;
     // Tự đi theo tối đa 4 lần chuyển hướng, mỗi lần đều kiểm tra lại danh sách trang được phép
@@ -47,6 +50,19 @@ function doGet(e) {
   } catch (err) {
     return readerOut_({ ok: false, status: 0, error: String(err).slice(0, 200) });
   }
+}
+
+// Tìm bài trong tab của Sheet (cột: Title, Author, URL, Date Created, Summary) và trả phần tóm tắt dài từ RSS
+function readerFromSheet_(tab, url) {
+  const norm = function (u) { return String(u).replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase(); };
+  const rows = SpreadsheetApp.openById(SHEET_ID).getSheetByName(tab).getDataRange().getDisplayValues();
+  const want = norm(url);
+  for (let i = 1; i < rows.length; i++) {
+    if (norm(rows[i][2]) === want && rows[i][4]) {
+      return readerOut_({ ok: true, status: 200, url: url, kind: 'feed', title: rows[i][0], author: rows[i][1], text: rows[i][4] });
+    }
+  }
+  return readerOut_({ ok: false, status: 404, error: 'not_in_sheet' });
 }
 
 function readerAllowed_(u) {

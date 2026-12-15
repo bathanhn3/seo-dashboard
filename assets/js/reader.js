@@ -3,14 +3,15 @@
    - Bài viết: trình duyệt nhờ web app Apps Script (data-reader-proxy) tải HTML trang gốc vì trình duyệt không được
      đọc thẳng trang khác (CORS), rồi Readability lọc phần nội dung chính, DOMPurify làm sạch trước khi chèn vào trang.
    - Reddit: tải thread + bình luận thẳng từ trình duyệt (reddit.com/....json). Bị chặn thì hiện khung nhúng chính thức.
-   - Trang chặn máy chủ Google bằng Cloudflare (BHW, Search Engine Land): không vượt rào, chỉ hiện đoạn trích + link gốc.
+   - Search Engine Land chặn máy chủ Google: hiện phần đầu bài từ RSS (Apps Script đọc tab "sel" của Sheet).
+   - BHW chặn bằng Cloudflare và RSS không có nội dung bài: không vượt rào, chỉ hiện link gốc.
    Thư viện Readability và DOMPurify chỉ tải ở lần mở đầu tiên. */
 (function () {
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
-const BLOCKED = ["blackhatworld.com", "searchengineland.com"];
+const BLOCKED = ["blackhatworld.com"];
 const isBlocked = u => BLOCKED.some(h => host(u) === h || host(u).endsWith("." + h));
 const redditId = u => (String(u).match(/reddit\.com\/r\/[^/]+\/comments\/([a-z0-9]+)/i) || [])[1];
 const TIMEOUT = 25000;
@@ -80,6 +81,16 @@ async function readArticle(n, my) {
   const j = await r.json().catch(() => ({}));
   if (my !== seq) return;
   if (!j.ok) throw {kind: j.status === 403 || j.status === 429 || j.status === 503 ? "blocked" : "http", status: j.status, why: j.error};
+  /* Trang chặn máy chủ Google (Search Engine Land): Apps Script trả phần đầu bài lấy từ RSS trong Sheet */
+  if (j.kind === "feed") {
+    const box = document.createElement("div");
+    box.className = "rbody";
+    const paras = String(j.text || "").split(/\n\s*\n/).map(t => t.trim()).filter(t => t && !/^\[image:[^\]]*\]$/i.test(t));
+    box.innerHTML = paras.map(t => `<p>${esc(t.replace(/\[image:[^\]]*\]/gi, "").replace(/\s*\n\s*/g, " "))}</p>`).join("")
+      + `<p class="rpart">Đây là phần đầu bài do ${esc(host(n.url))} đưa vào RSS. Trang này chặn tải tự động nên phần còn lại cần đọc trên trang gốc.</p>`;
+    const words = paras.join(" ").split(/\s+/).length;
+    return {node: box, byline: j.author || "", mins: Math.max(1, Math.round(words / 220))};
+  }
   const doc = new DOMParser().parseFromString(j.html, "text/html");
   /* Không dùng <base> (CSP base-uri 'self' của trang chặn cả trong tài liệu DOMParser): tự đổi link tương đối thành tuyệt đối */
   fixLazy(doc);

@@ -400,3 +400,4 @@ html.reading{overflow:hidden}
 .rcb p{margin:.3em 0}.rcs details summary{cursor:pointer;color:var(--gdeep);font-size:14px;font-weight:600;min-height:32px}
 .rembed{width:100%;height:min(80vh,900px);border:0;border-radius:10px;background:var(--card)}
 @media(max-width:600px){.reader{width:100vw;border-left:0}.rorig{padding:0 12px}.rorig .sr+*{display:none}.rbody{font-size:18px}.rart{padding-top:20px}}
+.rpart{margin-top:1.6em;padding:12px 16px;border-radius:8px;background:var(--flag);color:var(--flagink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px}
