@@ -5,7 +5,8 @@
 # bands: ngưỡng [bình thường, cao, rất cao] theo đơn vị của công cụ (dưới ngưỡng đầu = thấp).
 # aggregate: true = bản thân công cụ đã gộp nhiều nguồn khác.
 # render: browser = trang vẽ số bằng JavaScript, scripts/fetch_volatility_browser.py mở bằng Chromium trên Actions.
-#        Cần thêm pattern (regex 1 nhóm số trên chữ hiển thị) và/hoặc label_pattern thì mới lấy số; chưa có thì chỉ in log.
+#        Lấy số bằng json (tên hàm đọc file JSON trang tải về, trong fetch_volatility_browser.py) và/hoặc
+#        pattern (regex 1 nhóm số trên chữ hiển thị). Thiếu cả hai thì chỉ hiện link.
 min_interval_hours: 3   # lịch chạy 2 giờ/lần, nhưng chỉ tải lại các trang này tối đa 3 giờ/lần
 history_days: 120
 
@@ -57,42 +58,69 @@ tools:
     name: Semrush Sensor
     url: https://www.semrush.com/sensor/
     render: browser
-  - id: mozcast
-    name: MozCast
-    url: https://moz.com/mozcast
-    render: browser
+    json: semrush            # sensor/api/ranks/?category=null&db=US -> [{date, rank}]
+    max: 10
+    bands: [2, 5, 8]         # Semrush: 0-2 thấp, 2-5 bình thường, 5-8 cao, 8-10 rất cao
   - id: accuranker
     name: AccuRanker Grump
     url: https://www.accuranker.com/grump/
     render: browser
-  - id: awr
-    name: Advanced Web Ranking
-    url: https://www.advancedwebranking.com/google-algorithm-changes/
-    render: browser
-  - id: cognitiveseo
-    name: CognitiveSEO Signals
-    url: https://cognitiveseo.com/signals/
-    render: browser
+    json: accuranker         # /api/grump -> {data: [{x: ms, y}]}
+    max: 20
+    bands: [10, 12, 15]      # AccuRanker: 0-10 chilled, 10-12 cautious, 12-15 grumpy, 15+ furious
   - id: dataforseo
     name: DataForSEO
     url: https://dataforseo.com/free-seo-stats/serp-volatility-index
     render: browser
-  - id: serprecon
-    name: SERPrecon
-    url: https://app.serprecon.com/signals
+    json: dataforseo         # admin-ajax.php -> [{date, main_metric: {volatility}}]
+    pattern: '([\d.]+)\s*/\s*10\b'
+    max: 10
+    bands: [3, 6, 8]
+  - id: cognitiveseo
+    name: CognitiveSEO Signals
+    url: https://cognitiveseo.com/signals/
     render: browser
-  - id: serpstat
-    name: Serpstat
-    url: https://serpstat.com/projects/search-engine-storm/
+    json: cognitiveseo       # signals/files/data-prod/a_0_50_5-i.json -> {data: [{date, r}]}
+    max: 100
+    bands: [1, 55, 80]
+  - id: awr
+    name: Advanced Web Ranking
+    url: https://www.advancedwebranking.com/google-algorithm-changes/
     render: browser
+    json: awr                # api.advancedwebranking.com/apiEndpoint -> todayVolatility
+    max: 10
+    bands: [2, 4, 7]         # trang AWR kẻ vạch medium 4, high 7
+  - id: mozcast
+    name: MozCast
+    url: https://moz.com/mozcast
+    render: browser
+    pattern: '(\d{2,3})\s*°\s*Weather for'
+    max: 180
+    bands: [90, 120, 150]    # độ F; 90 ngày qua dao động 103-161
   - id: similarweb
     name: SimilarWeb
     url: https://www.similarweb.com/serp/
     render: browser
+    pattern: 'volatility score today is (\d{1,3})'
+    max: 100
+    bands: [20, 50, 75]
+  - id: serprecon
+    name: SERPrecon
+    url: https://app.serprecon.com/signals
+    render: browser
+    pattern: 'Volatility (\d{1,3})\s*/\s*100'
+    max: 100
+    bands: [10, 30, 60]
   - id: sistrix
     name: Sistrix
     url: https://app.sistrix.com/en/google-update-radar/us/mobile
     render: browser
+    pattern: 'SERP dynamics:\s*([\d.,]+)'
+    max: 10
+    bands: [3, 6, 8]
+  - id: serpstat
+    name: Serpstat
+    url: https://serpstat.com/projects/search-engine-storm/
 
 google_updates:
   url: https://status.search.google.com/incidents.json

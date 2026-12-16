@@ -81,3 +81,32 @@ def test_browser_pattern():
     t = {"pattern": r"Sensor\s*([\d.]+)", "max": 10, "label_pattern": r"(High|Low|Normal) range"}
     assert fb.parse_pattern(t, "Semrush Sensor 7.4\nHigh range", None) == {"value": 7.4, "label": "high"}
     assert fb.parse_pattern({"pattern": r"(\d+)°", "max": 100}, "Temperature 999°", None)["value"] is None
+
+
+def test_browser_json_parsers():
+    import json as j
+
+    import fetch_volatility_browser as fb
+    b = [("https://www.semrush.com/sensor/api/ranks/?category=null&db=US",
+          j.dumps([{"date": "2026-12-14", "rank": 6.3}, {"date": "2026-12-15", "rank": 5.8}]))]
+    r = fb.json_semrush(b, TODAY)
+    assert r["value"] == 5.8 and r["date"] == "2026-12-15" and len(r["history"]) == 2
+    b = [("https://www.accuranker.com/api/grump?code=&device=", j.dumps({"data": [{"x": 1797292800000.0, "y": 12.5}]}))]
+    assert fb.json_accuranker(b, TODAY)["value"] == 12.5
+    b = [("https://dataforseo.com/wp-admin/admin-ajax.php",
+          j.dumps([{"date": "2026-12-15T00:00:00", "main_metric": {"volatility": 5.123}}]))]
+    assert fb.json_dataforseo(b, TODAY)["history"] == {"2026-12-15": 5.12}
+    b = [("https://cognitiveseo.com/signals/files/data-prod/a_0_50_5-i.json", j.dumps({"data": [{"date": "2026-12-15", "r": 82}]}))]
+    assert fb.json_cognitiveseo(b, TODAY)["value"] == 82
+    b = [("https://api.advancedwebranking.com/apiEndpoint", j.dumps({"code": 0, "message": j.dumps({"todayVolatility": 5.5})}))]
+    assert fb.json_awr(b, TODAY)["value"] == 5.5
+
+
+def test_browser_text_patterns():
+    import fetch_volatility_browser as fb
+    tools = {t["id"]: t for t in fv.load_config()["tools"]}
+    cases = {"mozcast": ("126°\nWeather for Tuesday, Dec 15", 126), "similarweb": ("SERP Seismometer volatility score today is 56 (Dec 16)", 56),
+             "serprecon": ("Volatility 23/100 · Dec 15, 2026", 23), "sistrix": ("Today’s SERP dynamics: 5,24 (increased)", 5.24),
+             "dataforseo": ("SERP volatility for the last 30 days\n5.1 /10", 5.1)}
+    for tid, (text, want) in cases.items():
+        assert fb.parse_pattern(tools[tid], text, TODAY)["value"] == want, tid

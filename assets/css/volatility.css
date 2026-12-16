@@ -1,8 +1,9 @@
 /* Serpbeat – trang Biến động (dùng chung biến màu, header, mast, footer của dashboard.css) */
 .vo{--s0:light-dark(#00a862,#3ad08f);--s1:light-dark(#2563eb,#7aa7ff);--s2:light-dark(#d97706,#ffb54d);--s3:light-dark(#9333ea,#c99bff);
  --s4:light-dark(#db2777,#ff7eb6);--s5:light-dark(#0891b2,#5fd6ee);--s6:light-dark(#65a30d,#a8e05f);--s7:light-dark(#57534e,#c4bdb5);
+ --s8:light-dark(#b91c1c,#ff8a80);--s9:light-dark(#1e3a8a,#a5b4fc);--s10:light-dark(#a16207,#fde047);--s11:light-dark(#0f766e,#5eead4);
  --lv0:light-dark(#2e7d4f,#5ad08f);--lv1:light-dark(#4a6b5b,#a9c4b6);--lv2:light-dark(#b45309,#ffb347);--lv3:light-dark(#c62828,#ff6b5e)}
-.s0{--c:var(--s0)}.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}.s4{--c:var(--s4)}.s5{--c:var(--s5)}.s6{--c:var(--s6)}.s7{--c:var(--s7)}
+.s0{--c:var(--s0)}.s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}.s4{--c:var(--s4)}.s5{--c:var(--s5)}.s6{--c:var(--s6)}.s7{--c:var(--s7)}.s8{--c:var(--s8)}.s9{--c:var(--s9)}.s10{--c:var(--s10)}.s11{--c:var(--s11)}
 .lv-low{--lv:var(--lv0)}.lv-normal{--lv:var(--lv1)}.lv-high{--lv:var(--lv2)}.lv-very_high{--lv:var(--lv3)}
 
 .stats.vstats,.vo .stats{grid-template-columns:repeat(3,minmax(0,1fr))}

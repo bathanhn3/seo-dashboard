@@ -12,7 +12,7 @@ const motion = () => document.documentElement.classList.contains("anim");
 const LV = {low: "Thấp", normal: "Bình thường", high: "Cao", very_high: "Rất cao"};
 const LVN = {low: 0, normal: 1, high: 2, very_high: 3};
 const RANGES = [[30, "30 ngày"], [60, "60 ngày"], [90, "90 ngày"]];
-const SERIES = 8; // số màu đường trong CSS (.s0 … .s7)
+const SERIES = 12; // số màu đường trong CSS (.s0 … .s11)
 const fmtDay = (iso, o) => new Date(iso + "T12:00:00Z").toLocaleDateString("vi-VN", Object.assign({day: "numeric", month: "numeric", timeZone: "UTC"}, o));
 const fmtNum = (v, max) => v == null ? "–" : v.toFixed(max <= 3 ? 2 : max <= 20 ? 1 : v % 1 ? 1 : 0).replace(".", ",");
 const ago = iso => {

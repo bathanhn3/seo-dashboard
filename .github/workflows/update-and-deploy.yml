@@ -73,7 +73,7 @@ jobs:
         run: |
           pip install playwright==1.66.0
           python -m playwright install --with-deps chromium
-          python scripts/fetch_volatility_browser.py --discover
+          python scripts/fetch_volatility_browser.py
 
       - name: Commit data if changed
         if: ${{ !inputs.skip_fetch }}
@@ -89,7 +89,7 @@ jobs:
           for i in 1 2 3; do
             if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
             echo "Push bị từ chối, rebase rồi thử lại ($i/3)"
-            git pull --rebase origin ${{ github.ref_name }}
+            git pull --rebase -X theirs origin ${{ github.ref_name }}   # trùng file data/ thì giữ bản vừa lấy
           done
           exit 1
 

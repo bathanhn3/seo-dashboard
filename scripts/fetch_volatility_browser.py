@@ -3,7 +3,8 @@
 
 Mở từng trang bằng Chromium chạy ngầm (Playwright) trên GitHub Actions, đợi trang vẽ xong, rồi đọc số
 bằng regex `pattern` trong config/volatility.yml trên chữ hiển thị. Công cụ chưa có `pattern` thì chỉ
-in ra log những gì trang hiện và các file JSON trang tải về, để viết pattern ở lần sau (--discover).
+in ra log những gì trang hiện và các file JSON trang tải về, để viết cách đọc ở lần sau (--discover).
+Công cụ có `json` thì đọc thẳng file JSON trang tải về (có sẵn lịch sử nhiều ngày), hỏng mới dùng pattern.
 
 Chạy sau scripts/fetch_volatility.py, ghi chung vào data/volatility.json.
 
@@ -13,9 +14,10 @@ Chạy sau scripts/fetch_volatility.py, ghi chung vào data/volatility.json.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -25,6 +27,67 @@ import store  # noqa: E402
 
 NUMLINE = re.compile(r"\d")
 KEYWORDS = re.compile(r"volatil|sensor|temperature|grump|score|index|storm|tension|signal|°|/\s*10|/\s*100|high|low|normal", re.I)
+
+
+# ---------- Đọc file JSON trang tải về. Nhận [(url, body)], trả {"value", "history"} ----------
+def _series(points, today: date, days: int = 120) -> dict:
+    cut = (today - timedelta(days=days)).isoformat()
+    hist = {d: round(float(v), 2) for d, v in points if d and v is not None and d >= cut}
+    if not hist:
+        return {"value": None}
+    last = max(hist)
+    return {"value": hist[last], "date": last, "history": hist}
+
+
+def _find(bodies, marker):
+    for url, body in bodies:
+        if marker in url:
+            try:
+                yield json.loads(body)
+            except ValueError:
+                continue
+
+
+def json_semrush(bodies, today):
+    for d in _find(bodies, "/sensor/api/ranks/?category=null"):
+        return _series([(r.get("date"), r.get("rank")) for r in d], today)
+    return {"value": None}
+
+
+def json_accuranker(bodies, today):
+    for d in _find(bodies, "/api/grump"):
+        pts = [(datetime.fromtimestamp(r["x"] / 1000, timezone.utc).date().isoformat(), r.get("y")) for r in d.get("data", [])]
+        return _series(pts, today)
+    return {"value": None}
+
+
+def json_dataforseo(bodies, today):
+    for d in _find(bodies, "admin-ajax.php"):
+        if isinstance(d, list) and d and "main_metric" in d[0]:
+            return _series([((r.get("date") or "")[:10], (r.get("main_metric") or {}).get("volatility")) for r in d], today)
+    return {"value": None}
+
+
+def json_cognitiveseo(bodies, today):
+    for d in _find(bodies, "/signals/files/data-prod/"):
+        return _series([(r.get("date"), r.get("r")) for r in d.get("data", [])], today)
+    return {"value": None}
+
+
+def json_awr(bodies, today):
+    for d in _find(bodies, "api.advancedwebranking.com"):
+        msg = d.get("message") if isinstance(d, dict) else None
+        if isinstance(msg, str) and "todayVolatility" in msg:
+            try:
+                v = json.loads(msg).get("todayVolatility")
+            except ValueError:
+                continue
+            if v is not None:
+                return {"value": float(v)}
+    return {"value": None}
+
+
+JSON_PARSERS = {n[5:]: f for n, f in globals().items() if n.startswith("json_")}
 
 
 def parse_pattern(t: dict, text: str, today) -> dict:
@@ -46,6 +109,10 @@ def parse_pattern(t: dict, text: str, today) -> dict:
                     out["label"] = v
                     break
     return out
+
+
+def usable(t: dict) -> bool:
+    return bool(t.get("json") or t.get("pattern") or t.get("label_pattern"))
 
 
 def discover(t: dict, text: str, jsons: list[tuple[str, int, str]]) -> None:
@@ -85,13 +152,16 @@ def main(argv=None) -> int:
                                   viewport={"width": 1366, "height": 900}, timezone_id="UTC")
         for t in tools:
             jsons: list[tuple[str, int, str]] = []
+            bodies: list[tuple[str, str]] = []
             page = ctx.new_page()
 
-            def on_response(r, jsons=jsons):
+            def on_response(r, jsons=jsons, bodies=bodies):
                 try:
                     if "json" in (r.headers.get("content-type") or "") and r.request.resource_type in ("xhr", "fetch"):
                         body = r.text()
                         jsons.append((r.url, len(body), body[:400]))
+                        if len(body) < 5_000_000:
+                            bodies.append((r.url, body))
                 except Exception:  # noqa: BLE001
                     pass
             page.on("response", on_response)
@@ -104,11 +174,19 @@ def main(argv=None) -> int:
                 page.wait_for_timeout(3000)
                 text = page.inner_text("body")
                 status = resp.status if resp else 0
-                res = parse_pattern(t, text, now.date())
+                res = {"value": None}
+                if t.get("json"):
+                    try:
+                        res = JSON_PARSERS[t["json"]](bodies, now.date())
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  {t['id']}: đọc JSON lỗi {e}")
+                if res.get("value") is None:  # JSON hỏng/đổi thì thử regex trên chữ
+                    res = parse_pattern(t, text, now.date()) | {k: v for k, v in res.items() if k == "history" and v}
                 if res.get("value") is None and res.get("label") is None:
-                    res["error"] = f"HTTP {status}, không tìm thấy số" if t.get("pattern") or t.get("label_pattern") else "chưa có pattern"
+                    res["error"] = f"HTTP {status}, không tìm thấy số" if usable(t) else "chưa có cách đọc số"
                 print(f"  {t['id']:<12} HTTP {status} text={len(text)} json={len(jsons)} "
-                      f"value={res.get('value')} label={res.get('label')} {res.get('error') or ''}")
+                      f"value={res.get('value')} label={res.get('label')} history={len(res.get('history') or {})} "
+                      f"{res.get('error') or ''}")
                 if args.discover:
                     discover(t, text, jsons)
             except Exception as e:  # noqa: BLE001
@@ -116,7 +194,7 @@ def main(argv=None) -> int:
                 print(f"  {t['id']:<12} lỗi {res['error']}")
             finally:
                 page.close()
-            if t.get("pattern") or t.get("label_pattern"):
+            if usable(t):
                 results[t["id"]] = res
         browser.close()
     if results and not args.dry_run:
@@ -125,7 +203,7 @@ def main(argv=None) -> int:
         data["fetched"] = prev.get("fetched")  # giữ mốc của bước HTML tĩnh
         store.write_json(fv.OUT, data)
     ok = sum(1 for r in results.values() if not r.get("error"))
-    print(f"{ok}/{len(results)} công cụ có pattern đọc được (trên {len(tools)} công cụ chạy trình duyệt).")
+    print(f"{ok}/{len(results)} công cụ có cách đọc số đọc được (trên {len(tools)} công cụ chạy trình duyệt).")
     return 0
 
 

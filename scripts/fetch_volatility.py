@@ -251,7 +251,7 @@ def merge(prev: dict, cfg: dict, results: dict, updates: list[dict] | None, now:
         hist = dict(old.get("history", {}))
         res = results.get(tid)
         entry = {k: t[k] for k in ("name", "url", "max", "bands", "aggregate", "note") if k in t}
-        entry["parsed"] = bool(t.get("parse") or t.get("pattern") or t.get("label_pattern"))
+        entry["parsed"] = bool(t.get("parse") or t.get("json") or t.get("pattern") or t.get("label_pattern"))
         if res is None:  # không tải lần này (không có parser, hoặc chưa tới giờ)
             entry.update({k: old[k] for k in ("value", "label", "ok", "error", "last_ok", "checked") if k in old})
         else:
