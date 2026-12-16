@@ -58,6 +58,8 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
 .theme{min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;transition:border-color .2s}
 .theme:hover{border-color:var(--gdeep)}
 .theme svg{transition:transform .5s var(--spring)}
+/* Nhãn giữ cùng độ rộng cho "Tự động", "Sáng", "Tối" để header không nhảy khi đổi chế độ */
+.theme .tlabel{display:inline-block;min-width:4.4em;text-align:left;white-space:nowrap}
 .theme:hover svg{transform:rotate(-25deg)}
 
 /* ===== Masthead ===== */

@@ -343,19 +343,8 @@ ${n.also?.length ? `<details class="more-src"><summary>+${n.also.length} nguồn
   }));
   applyView();
 
-  /* Tô sáng mục menu đang xem, kể cả "Nguồn tin" khi vừa bấm tới đó; thu gọn header khi cuộn */
-  const navs = [...document.querySelectorAll("nav a[href^='#']")];
-  let manual = "", manualT = 0;
-  const setNav = id => navs.forEach(a => { const on = a.getAttribute("href") === "#" + id; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-  function spy() {
-    $("top").classList.toggle("scrolled", scrollY > 24);
-    if (Date.now() - manualT < 900) return;
-    const ng = $("nguon").getBoundingClientRect();
-    if (manual === "nguon" && ng.height && ng.bottom > 0 && ng.top < innerHeight) return setNav("nguon");
-    manual = "";
-    setNav($("kien-thuc").getBoundingClientRect().top < innerHeight * .4 ? "kien-thuc" : "tin-moi");
-  }
-  navs.forEach(a => a.addEventListener("click", () => { manual = a.getAttribute("href").slice(1); manualT = Date.now(); setNav(manual); }));
+  /* Thu gọn header khi cuộn ("Tin mới" luôn là mục đang chọn ở trang này) */
+  function spy() { $("top").classList.toggle("scrolled", scrollY > 24); }
   let ticking = false;
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; spy(); }); } }, {passive: true});
 
