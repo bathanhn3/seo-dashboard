@@ -30,11 +30,14 @@ jobs:
         run: python -m pytest -q
       - name: Validate config & data JSON
         run: |
-          python -c "import yaml; yaml.safe_load(open('config/sources.yml')); yaml.safe_load(open('config/topics.yml')); yaml.safe_load(open('config/community.yml'))"
-          python -c "import json; [json.load(open(f)) for f in ('data/news.json','data/status.json','data/kb.json','data/community.json')]"
+          python -c "import yaml; yaml.safe_load(open('config/sources.yml')); yaml.safe_load(open('config/topics.yml')); yaml.safe_load(open('config/community.yml')); yaml.safe_load(open('config/volatility.yml'))"
+          python -c "import json; [json.load(open(f)) for f in ('data/news.json','data/status.json','data/kb.json','data/community.json','data/volatility.json')]"
       - name: Live fetch smoke test (không ghi file, chỉ để xem nguồn nào lấy được từ Actions)
         continue-on-error: true
         run: python scripts/fetch_news.py --dry-run
+      - name: Live volatility smoke test (không ghi file)
+        continue-on-error: true
+        run: python scripts/fetch_volatility.py --dry-run --force
 
   build:
     runs-on: ubuntu-latest

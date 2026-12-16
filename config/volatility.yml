@@ -1,0 +1,86 @@
+# Công cụ đo biến động thứ hạng Google (cùng danh sách SERoundtable dùng).
+# parse: tên hàm đọc số trong scripts/fetch_volatility.py. Không có parse = trang vẽ số bằng JavaScript,
+#        không đọc được bằng HTML tĩnh -> chỉ hiện link sang trang gốc.
+# max:   đỉnh thang đo của công cụ, để quy về 0-100 khi vẽ chung.
+# bands: ngưỡng [bình thường, cao, rất cao] theo đơn vị của công cụ (dưới ngưỡng đầu = thấp).
+# aggregate: true = bản thân công cụ đã gộp nhiều nguồn khác.
+min_interval_hours: 3   # lịch chạy 2 giờ/lần, nhưng chỉ tải lại các trang này tối đa 3 giờ/lần
+history_days: 120
+
+tools:
+  - id: wireboard
+    name: Wireboard
+    url: https://wireboard.io/en/seo
+    parse: wireboard
+    max: 10
+    bands: [3, 5, 7.5]
+    aggregate: true
+    note: Gộp 12 công cụ (Semrush, Moz, AccuRanker, SimilarWeb, CognitiveSEO, Mangools, AWR, Serpstat, DataForSEO, Algoroo, Sistrix, Wincher)
+  - id: keyword
+    name: Keyword.com
+    url: https://keyword.com/serp-volatility-index/
+    parse: keyword
+    max: 100
+    bands: [15, 50, 75]
+  - id: zutrix
+    name: Zutrix Tension
+    url: https://zutrix.com/zutrix-tension
+    parse: zutrix
+    max: 10
+    bands: [3, 5, 6.5]
+  - id: algoroo
+    name: Algoroo
+    url: https://dejan.ai/algoroo/
+    parse: algoroo
+    max: 2.5
+    bands: [0.8, 1.2, 1.8]
+    note: Tính theo bội số so với mức trung bình (1.0× = bình thường)
+  - id: seranking
+    name: SE Ranking
+    url: https://charts.seranking.com/
+    parse: seranking
+    max: 100
+    bands: [20, 50, 75]
+  - id: mangools
+    name: Mangools
+    url: https://mangools.com/insights/serp
+    parse: mangools
+    max: 20
+    bands: [3, 6, 9]
+  - id: wincher
+    name: Wincher
+    url: https://www.wincher.com/free-tools/serp-volatility
+    parse: label_only
+  - id: semrush
+    name: Semrush Sensor
+    url: https://www.semrush.com/sensor/
+  - id: mozcast
+    name: MozCast
+    url: https://moz.com/mozcast
+  - id: accuranker
+    name: AccuRanker Grump
+    url: https://www.accuranker.com/grump/
+  - id: awr
+    name: Advanced Web Ranking
+    url: https://www.advancedwebranking.com/google-algorithm-changes/
+  - id: cognitiveseo
+    name: CognitiveSEO Signals
+    url: https://cognitiveseo.com/signals/
+  - id: dataforseo
+    name: DataForSEO
+    url: https://dataforseo.com/free-seo-stats/serp-volatility-index
+  - id: serprecon
+    name: SERPrecon
+    url: https://app.serprecon.com/signals
+  - id: serpstat
+    name: Serpstat
+    url: https://serpstat.com/projects/search-engine-storm/
+  - id: similarweb
+    name: SimilarWeb
+    url: https://www.similarweb.com/serp/
+  - id: sistrix
+    name: Sistrix
+    url: https://app.sistrix.com/en/google-update-radar/us/mobile
+
+google_updates:
+  url: https://status.search.google.com/incidents.json

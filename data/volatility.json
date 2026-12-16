@@ -1,0 +1,350 @@
+{
+ "schema_version": 1,
+ "updated": "2026-12-16T02:30:00Z",
+ "fetched": null,
+ "tools": {
+  "wireboard": {
+   "name": "Wireboard",
+   "url": "https://wireboard.io/en/seo",
+   "max": 10,
+   "bands": [
+    3,
+    5,
+    7.5
+   ],
+   "aggregate": true,
+   "note": "Gộp 12 công cụ (Semrush, Moz, AccuRanker, SimilarWeb, CognitiveSEO, Mangools, AWR, Serpstat, DataForSEO, Algoroo, Sistrix, Wincher)",
+   "parsed": true,
+   "value": 7.0,
+   "label": "high",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {
+    "2026-11-15": 7.9,
+    "2026-11-16": 6.9,
+    "2026-11-17": 7.0,
+    "2026-11-18": 7.1,
+    "2026-11-19": 7.1,
+    "2026-11-20": 6.9,
+    "2026-11-21": 6.9,
+    "2026-11-22": 6.4,
+    "2026-11-23": 5.8,
+    "2026-11-24": 6.0,
+    "2026-11-25": 5.8,
+    "2026-11-26": 5.4,
+    "2026-11-27": 5.5,
+    "2026-11-28": 5.9,
+    "2026-11-29": 5.3,
+    "2026-11-30": 4.4,
+    "2026-12-01": 4.5,
+    "2026-12-02": 5.2,
+    "2026-12-03": 5.3,
+    "2026-12-04": 5.1,
+    "2026-12-05": 4.9,
+    "2026-12-06": 5.4,
+    "2026-12-07": 4.6,
+    "2026-12-08": 5.0,
+    "2026-12-09": 5.5,
+    "2026-12-10": 5.2,
+    "2026-12-11": 5.3,
+    "2026-12-12": 6.1,
+    "2026-12-13": 6.5,
+    "2026-12-14": 5.5,
+    "2026-12-15": 7.0,
+    "2026-12-16": 7.0
+   }
+  },
+  "keyword": {
+   "name": "Keyword.com",
+   "url": "https://keyword.com/serp-volatility-index/",
+   "max": 100,
+   "bands": [
+    15,
+    50,
+    75
+   ],
+   "parsed": true,
+   "value": 36,
+   "label": "normal",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {
+    "2026-11-16": 25,
+    "2026-11-17": 22,
+    "2026-11-18": 27,
+    "2026-11-19": 20,
+    "2026-11-20": 24,
+    "2026-11-21": 20,
+    "2026-11-22": 19,
+    "2026-11-23": 21,
+    "2026-11-24": 21,
+    "2026-11-25": 21,
+    "2026-11-26": 19,
+    "2026-11-27": 23,
+    "2026-11-28": 22,
+    "2026-11-29": 18,
+    "2026-11-30": 19,
+    "2026-12-01": 17,
+    "2026-12-02": 21,
+    "2026-12-03": 21,
+    "2026-12-04": 21,
+    "2026-12-05": 19,
+    "2026-12-06": 19,
+    "2026-12-07": 21,
+    "2026-12-08": 22,
+    "2026-12-09": 23,
+    "2026-12-10": 22,
+    "2026-12-11": 33,
+    "2026-12-12": 35,
+    "2026-12-13": 35,
+    "2026-12-14": 40,
+    "2026-12-15": 36,
+    "2026-12-16": 36
+   }
+  },
+  "zutrix": {
+   "name": "Zutrix Tension",
+   "url": "https://zutrix.com/zutrix-tension",
+   "max": 10,
+   "bands": [
+    3,
+    5,
+    6.5
+   ],
+   "parsed": true,
+   "value": 5.5,
+   "label": "high",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {
+    "2026-11-16": 7.2,
+    "2026-11-17": 7.3,
+    "2026-11-18": 7.3,
+    "2026-11-19": 6.8,
+    "2026-11-20": 6.6,
+    "2026-11-21": 5.5,
+    "2026-11-22": 4.7,
+    "2026-11-23": 4.5,
+    "2026-11-24": 5.1,
+    "2026-11-25": 4.8,
+    "2026-11-26": 4.7,
+    "2026-11-27": 4.8,
+    "2026-11-28": 4.9,
+    "2026-11-29": 5.1,
+    "2026-11-30": 4.8,
+    "2026-12-01": 4.6,
+    "2026-12-02": 5.0,
+    "2026-12-03": 5.2,
+    "2026-12-04": 5.3,
+    "2026-12-05": 5.2,
+    "2026-12-06": 5.3,
+    "2026-12-07": 5.2,
+    "2026-12-08": 5.7,
+    "2026-12-09": 5.8,
+    "2026-12-10": 5.2,
+    "2026-12-11": 5.2,
+    "2026-12-12": 5.2,
+    "2026-12-13": 5.1,
+    "2026-12-14": 5.3,
+    "2026-12-15": 5.4,
+    "2026-12-16": 5.5
+   }
+  },
+  "algoroo": {
+   "name": "Algoroo",
+   "url": "https://dejan.ai/algoroo/",
+   "max": 2.5,
+   "bands": [
+    0.8,
+    1.2,
+    1.8
+   ],
+   "note": "Tính theo bội số so với mức trung bình (1.0× = bình thường)",
+   "parsed": true,
+   "value": 1.46,
+   "label": "high",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {
+    "2026-11-16": 1.45,
+    "2026-11-17": 1.34,
+    "2026-11-18": 1.36,
+    "2026-11-19": 1.57,
+    "2026-11-20": 1.41,
+    "2026-11-21": 1.66,
+    "2026-11-22": 1.38,
+    "2026-11-23": 1.32,
+    "2026-11-24": 1.45,
+    "2026-11-25": 1.56,
+    "2026-11-26": 1.31,
+    "2026-11-27": 1.32,
+    "2026-11-28": 1.22,
+    "2026-11-29": 1.16,
+    "2026-11-30": 1.16,
+    "2026-12-01": 1.12,
+    "2026-12-02": 1.14,
+    "2026-12-03": 1.29,
+    "2026-12-04": 1.23,
+    "2026-12-05": 1.26,
+    "2026-12-06": 1.35,
+    "2026-12-07": 1.26,
+    "2026-12-08": 1.16,
+    "2026-12-09": 1.22,
+    "2026-12-10": 1.27,
+    "2026-12-11": 1.36,
+    "2026-12-12": 1.38,
+    "2026-12-13": 1.46
+   }
+  },
+  "seranking": {
+   "name": "SE Ranking",
+   "url": "https://charts.seranking.com/",
+   "max": 100,
+   "bands": [
+    20,
+    50,
+    75
+   ],
+   "parsed": true,
+   "value": 34.3,
+   "label": "normal",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {
+    "2026-12-16": 34.3
+   }
+  },
+  "mangools": {
+   "name": "Mangools",
+   "url": "https://mangools.com/insights/serp",
+   "max": 20,
+   "bands": [
+    3,
+    6,
+    9
+   ],
+   "parsed": true,
+   "value": 9.74,
+   "label": "very_high",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {
+    "2026-12-16": 9.74
+   }
+  },
+  "wincher": {
+   "name": "Wincher",
+   "url": "https://www.wincher.com/free-tools/serp-volatility",
+   "parsed": true,
+   "value": null,
+   "label": "high",
+   "ok": true,
+   "error": null,
+   "checked": "2026-12-16T02:30:00Z",
+   "last_ok": "2026-12-16T02:30:00Z",
+   "history": {}
+  },
+  "semrush": {
+   "name": "Semrush Sensor",
+   "url": "https://www.semrush.com/sensor/",
+   "parsed": false,
+   "history": {}
+  },
+  "mozcast": {
+   "name": "MozCast",
+   "url": "https://moz.com/mozcast",
+   "parsed": false,
+   "history": {}
+  },
+  "accuranker": {
+   "name": "AccuRanker Grump",
+   "url": "https://www.accuranker.com/grump/",
+   "parsed": false,
+   "history": {}
+  },
+  "awr": {
+   "name": "Advanced Web Ranking",
+   "url": "https://www.advancedwebranking.com/google-algorithm-changes/",
+   "parsed": false,
+   "history": {}
+  },
+  "cognitiveseo": {
+   "name": "CognitiveSEO Signals",
+   "url": "https://cognitiveseo.com/signals/",
+   "parsed": false,
+   "history": {}
+  },
+  "dataforseo": {
+   "name": "DataForSEO",
+   "url": "https://dataforseo.com/free-seo-stats/serp-volatility-index",
+   "parsed": false,
+   "history": {}
+  },
+  "serprecon": {
+   "name": "SERPrecon",
+   "url": "https://app.serprecon.com/signals",
+   "parsed": false,
+   "history": {}
+  },
+  "serpstat": {
+   "name": "Serpstat",
+   "url": "https://serpstat.com/projects/search-engine-storm/",
+   "parsed": false,
+   "history": {}
+  },
+  "similarweb": {
+   "name": "SimilarWeb",
+   "url": "https://www.similarweb.com/serp/",
+   "parsed": false,
+   "history": {}
+  },
+  "sistrix": {
+   "name": "Sistrix",
+   "url": "https://app.sistrix.com/en/google-update-radar/us/mobile",
+   "parsed": false,
+   "history": {}
+  }
+ },
+ "google_updates": [
+  {
+   "id": "heo3hA3QQ3rnMjqxFW5z",
+   "title": "December 2026 spam update",
+   "start": "2026-12-08",
+   "end": "2026-12-09",
+   "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z"
+  },
+  {
+   "id": "AXrqxXXdtSjj3672ux7X",
+   "title": "December 2026 core update",
+   "start": "2026-11-24",
+   "end": null,
+   "url": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X"
+  },
+  {
+   "id": "WLxcJyC6jMWMfryxsKMc",
+   "title": "November 2026 core update",
+   "start": "2026-11-10",
+   "end": "2026-11-24",
+   "url": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc"
+  },
+  {
+   "id": "XhUDXP7A67iHCD2kmbVu",
+   "title": "September 2026 spam update",
+   "start": "2026-09-24",
+   "end": "2026-10-08",
+   "url": "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu"
+  }
+ ]
+}

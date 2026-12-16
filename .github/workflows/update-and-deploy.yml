@@ -56,6 +56,11 @@ jobs:
         continue-on-error: true   # lỗi ở đây không chặn tin tức; trang Cộng đồng giữ dữ liệu cũ
         run: python scripts/build_community.py
 
+      - name: Fetch rank volatility
+        if: ${{ !inputs.skip_fetch }}
+        continue-on-error: true   # trang công cụ đổi giao diện thì giữ số cũ, không chặn tin tức
+        run: python scripts/fetch_volatility.py
+
       - name: Commit data if changed
         if: ${{ !inputs.skip_fetch }}
         run: |
