@@ -74,3 +74,10 @@ def test_gss_atom_span():
 def test_config_loads():
     cfg = fv.load_config()
     assert len(cfg["tools"]) == 17
+
+
+def test_browser_pattern():
+    import fetch_volatility_browser as fb
+    t = {"pattern": r"Sensor\s*([\d.]+)", "max": 10, "label_pattern": r"(High|Low|Normal) range"}
+    assert fb.parse_pattern(t, "Semrush Sensor 7.4\nHigh range", None) == {"value": 7.4, "label": "high"}
+    assert fb.parse_pattern({"pattern": r"(\d+)°", "max": 100}, "Temperature 999°", None)["value"] is None

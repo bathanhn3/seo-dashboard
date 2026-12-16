@@ -13,6 +13,10 @@ on:
         description: "Chỉ build & deploy, không lấy tin"
         type: boolean
         default: false
+      force_volatility:
+        description: "Lấy lại số biến động ngay (bỏ qua giới hạn 3 giờ)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -57,9 +61,19 @@ jobs:
         run: python scripts/build_community.py
 
       - name: Fetch rank volatility
+        id: vol
         if: ${{ !inputs.skip_fetch }}
         continue-on-error: true   # trang công cụ đổi giao diện thì giữ số cũ, không chặn tin tức
-        run: python scripts/fetch_volatility.py
+        run: python scripts/fetch_volatility.py ${{ inputs.force_volatility && '--force' || '' }}
+
+      - name: Fetch rank volatility (trang vẽ bằng JavaScript, qua Chromium)
+        if: ${{ !inputs.skip_fetch && steps.vol.outputs.due == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python scripts/fetch_volatility_browser.py --discover
 
       - name: Commit data if changed
         if: ${{ !inputs.skip_fetch }}

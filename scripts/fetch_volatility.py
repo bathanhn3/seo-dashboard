@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -250,7 +251,7 @@ def merge(prev: dict, cfg: dict, results: dict, updates: list[dict] | None, now:
         hist = dict(old.get("history", {}))
         res = results.get(tid)
         entry = {k: t[k] for k in ("name", "url", "max", "bands", "aggregate", "note") if k in t}
-        entry["parsed"] = bool(t.get("parse"))
+        entry["parsed"] = bool(t.get("parse") or t.get("pattern") or t.get("label_pattern"))
         if res is None:  # không tải lần này (không có parser, hoặc chưa tới giờ)
             entry.update({k: old[k] for k in ("value", "label", "ok", "error", "last_ok", "checked") if k in old})
         else:
@@ -317,6 +318,9 @@ def main(argv=None) -> int:
         print(f"  google updates lỗi: {e}", file=sys.stderr)
         updates = None
     data = merge(prev, cfg, results, updates, now)
+    if os.environ.get("GITHUB_OUTPUT"):  # báo cho bước trình duyệt chạy tiếp
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("due=true\n")
     ok = sum(1 for r in results.values() if not r.get("error"))
     print(f"{ok}/{len(results)} công cụ đọc được.")
     if not args.dry_run:
