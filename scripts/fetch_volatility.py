@@ -134,9 +134,17 @@ def parse_seranking(text: str, today: date) -> dict:
 
 
 def parse_mangools(text: str, today: date) -> dict:
+    # Số dạng 9.74 (luôn có phần thập phân) gần nhất trước câu "The changes are…"; bỏ qua năm như 2026
     f = flat(text)
-    m = re.search(NUM + r"\s*(?:The changes are|Changes are)", f, re.I)
-    return {"value": num(m.group(1)), "date": date_after(f, m.end(), today)} if m else {"value": None}
+    m = re.search(r"(?:The changes are|Changes are)", f, re.I)
+    if not m:
+        return {"value": None}
+    nums = list(re.finditer(r"(?<![\d.,])(\d{1,2}[.,]\d{1,2})(?![\d.,])", f[max(0, m.start() - 160):m.start()]))
+    if not nums:
+        return {"value": None}
+    d = re.search(r"(\d{1,2})\s+" + MON + r"\s+(20\d\d)", f[max(0, m.start() - 160):m.end() + 80])
+    day = resolve_day(d.group(2), d.group(1), d.group(3), today) if d else None
+    return {"value": num(nums[-1].group(1)), "date": day.isoformat() if day else None}
 
 
 LABELS = [("very high", "very_high"), ("extreme", "very_high"), ("high", "high"), ("medium", "normal"),

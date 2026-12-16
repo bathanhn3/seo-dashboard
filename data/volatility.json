@@ -234,15 +234,13 @@
     9
    ],
    "parsed": true,
-   "value": 2026.0,
-   "label": "very_high",
+   "value": null,
+   "label": null,
    "ok": true,
    "error": null,
    "checked": "2026-12-16T02:41:15Z",
    "last_ok": "2026-12-16T02:41:15Z",
-   "history": {
-    "2026-12-16": 2026.0
-   }
+   "history": {}
   },
   "wincher": {
    "name": "Wincher",

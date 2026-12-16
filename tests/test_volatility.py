@@ -42,6 +42,7 @@ def test_small_parsers():
     assert fv.parse_algoroo(fv.html_text("<p>Organic</p><b>1.46×</b> High <span>13 Dec 2026</span>"), TODAY) == {"value": 1.46, "date": "2026-12-13"}
     assert fv.parse_seranking(fv.html_text("<p>Overall Volatility Score</p><b>34.3</b>"), TODAY)["value"] == 34.3
     assert fv.parse_mangools(fv.html_text("<b>9.74</b><p>The changes are big</p>"), TODAY)["value"] == 9.74
+    assert fv.parse_mangools(fv.html_text("<b>12.52</b><span>13 Dec 2026</span><p>The changes are big</p>"), TODAY) == {"value": 12.52, "date": "2026-12-13"}
     assert fv.parse_label_only(fv.html_text("<h3>Current Volatility</h3><b>High</b>"), TODAY)["label"] == "high"
 
 
