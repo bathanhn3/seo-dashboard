@@ -61,8 +61,10 @@ function latest(t) {
   return ks.length ? {day: ks[ks.length - 1], v: t.history[ks[ks.length - 1]]} : null;
 }
 
+// Số mới nhất cũ hơn 7 ngày: công cụ ngừng cập nhật, không tính vào "đang báo cao"
+function old(t) { const l = latest(t); return !!l && (Date.parse(D.updated) - Date.parse(l.day + "T00:00:00Z")) / 864e5 > 7; }
 function stats() {
-  const withLv = tools.filter(t => t.label && t.ok !== false);
+  const withLv = tools.filter(t => t.label && t.ok !== false && !old(t));
   const hi = withLv.filter(t => LVN[t.label] >= 2).length;
   const agg = tools.find(t => t.aggregate && t.value != null);
   const now = new Date(Date.parse(D.updated)).toISOString().slice(0, 10);
@@ -227,7 +229,7 @@ function cards() {
       <span class="vv">${big}</span>
       <span class="vl">${t.label ? `<b>${LV[t.label]}</b>` : ""}${when ? ` · ${esc(when)}` : ""}</span>
       ${spark(t, si)}
-      ${stale ? `<span class="vx">${t.error ? "Lần lấy gần nhất bị lỗi, đang hiện số cũ" : "Chưa lấy được số mới"}</span>` : ""}
+      ${old(t) ? `<span class="vx">Công cụ chưa cập nhật từ ${esc(fmtDay(l.day, {year: "numeric"}))}, không tính vào tổng</span>` : stale ? `<span class="vx">${t.error ? "Lần lấy gần nhất bị lỗi, đang hiện số cũ" : "Chưa lấy được số mới"}</span>` : ""}
       ${t.note ? `<span class="vnote">${esc(t.note)}</span>` : ""}
     </a>`;
   }).join("");
