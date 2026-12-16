@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "updated": "2026-12-16T02:30:00Z",
- "fetched": null,
+ "updated": "2026-12-16T02:41:15Z",
+ "fetched": "2026-12-16T02:41:15Z",
  "tools": {
   "wireboard": {
    "name": "Wireboard",
@@ -15,12 +15,12 @@
    "aggregate": true,
    "note": "Gộp 12 công cụ (Semrush, Moz, AccuRanker, SimilarWeb, CognitiveSEO, Mangools, AWR, Serpstat, DataForSEO, Algoroo, Sistrix, Wincher)",
    "parsed": true,
-   "value": 7.0,
-   "label": "high",
+   "value": 7.5,
+   "label": "very_high",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {
     "2026-11-15": 7.9,
     "2026-11-16": 6.9,
@@ -52,8 +52,8 @@
     "2026-12-12": 6.1,
     "2026-12-13": 6.5,
     "2026-12-14": 5.5,
-    "2026-12-15": 7.0,
-    "2026-12-16": 7.0
+    "2026-12-15": 5.8,
+    "2026-12-16": 7.5
    }
   },
   "keyword": {
@@ -66,12 +66,12 @@
     75
    ],
    "parsed": true,
-   "value": 36,
+   "value": 36.0,
    "label": "normal",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {
     "2026-11-16": 25,
     "2026-11-17": 22,
@@ -103,7 +103,7 @@
     "2026-12-13": 35,
     "2026-12-14": 40,
     "2026-12-15": 36,
-    "2026-12-16": 36
+    "2026-12-16": 36.0
    }
   },
   "zutrix": {
@@ -116,12 +116,12 @@
     6.5
    ],
    "parsed": true,
-   "value": 5.5,
+   "value": 5.4,
    "label": "high",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {
     "2026-11-16": 7.2,
     "2026-11-17": 7.3,
@@ -153,7 +153,7 @@
     "2026-12-13": 5.1,
     "2026-12-14": 5.3,
     "2026-12-15": 5.4,
-    "2026-12-16": 5.5
+    "2026-12-16": 5.4
    }
   },
   "algoroo": {
@@ -171,8 +171,8 @@
    "label": "high",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {
     "2026-11-16": 1.45,
     "2026-11-17": 1.34,
@@ -214,14 +214,14 @@
     75
    ],
    "parsed": true,
-   "value": 34.3,
+   "value": 31.4,
    "label": "normal",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {
-    "2026-12-16": 34.3
+    "2026-12-16": 31.4
    }
   },
   "mangools": {
@@ -234,14 +234,14 @@
     9
    ],
    "parsed": true,
-   "value": 9.74,
+   "value": 2026.0,
    "label": "very_high",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {
-    "2026-12-16": 9.74
+    "2026-12-16": 2026.0
    }
   },
   "wincher": {
@@ -252,8 +252,8 @@
    "label": "high",
    "ok": true,
    "error": null,
-   "checked": "2026-12-16T02:30:00Z",
-   "last_ok": "2026-12-16T02:30:00Z",
+   "checked": "2026-12-16T02:41:15Z",
+   "last_ok": "2026-12-16T02:41:15Z",
    "history": {}
   },
   "semrush": {
@@ -345,6 +345,13 @@
    "start": "2026-09-24",
    "end": "2026-10-08",
    "url": "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu"
+  },
+  {
+   "id": "LEubPCm2octf2uMqCFKE",
+   "title": "August 2026 spam update",
+   "start": "2026-08-18",
+   "end": "2026-08-21",
+   "url": "https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE"
   }
  ]
 }
