@@ -1,6 +1,6 @@
 # Danh sách nguồn tin cho dashboard.
 # Thêm/bớt nguồn ở đây, không cần sửa code.
-#   type:     rss | sheet_csv
+#   type:     rss | sheet_csv | telegram (trang công khai t.me/s/<kênh>)
 #   kind:     official | news | blog | forum | community  (forum/community hiện nhãn "Diễn đàn")
 #   priority: số lớn hơn thắng khi hai nguồn trỏ về cùng một URL
 #   always_hot: mọi bài từ nguồn này được gắn "Quan trọng" (trong 72 giờ đầu)
@@ -150,6 +150,23 @@
   priority: 10
   max_items: 30
   stale_hours: 48  # Alerts về không đều
+  enabled: true
+
+# Nghiện SEO: Meta đã bỏ Groups API và group facebook.com/groups/nghienseo chặn khi chưa đăng nhập.
+# Ban quản trị chia sẻ bài lên kênh Telegram công khai "Nghiện SEO Announcement" kèm link bài Facebook,
+# nên đọc trang t.me/s/nghienseoofficial (không cần tài khoản). Link bài = bài trong group nếu có, không thì link Telegram.
+# Chỉ có bài admin đăng (chủ yếu bản tin SEO hằng tuần), không có bài thành viên tự đăng.
+# Cùng dữ liệu này cũng được Apps Script ghi vào tab "Nghiện SEO" của Sheet AGrowth (scripts/apps-script/NghienSeo.gs).
+- id: nghienseo
+  name: Nghiện SEO
+  home: https://www.facebook.com/groups/nghienseo/
+  type: telegram
+  url: https://t.me/s/nghienseoofficial
+  lang: vi
+  kind: community
+  priority: 20
+  max_items: 20
+  stale_hours: 336  # khoảng 1 bài/tuần, có khi nghỉ lâu hơn
   enabled: true
 
 # ---- Nguồn tuỳ chọn (bật sau) ----

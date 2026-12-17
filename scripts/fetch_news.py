@@ -26,7 +26,7 @@ import store  # noqa: E402
 from classify import Classifier  # noqa: E402
 from normalize import (clean_summary, clean_title, iso, make_id, normalize_url,  # noqa: E402
                        pick_published)
-from sources import rss, sheet_csv  # noqa: E402
+from sources import rss, sheet_csv, telegram  # noqa: E402
 from sources.rss import FetchResult  # noqa: E402
 
 # feedparser cảnh báo về ánh xạ updated->published; không ảnh hưởng kết quả
@@ -52,11 +52,14 @@ def load_config(root: Path):
 
 def fetch_source(src: dict, prev: dict, offline: Path | None, have_items: bool) -> FetchResult:
     if offline is not None:
-        for ext in ("xml", "csv"):
+        for ext in ("xml", "csv", "html"):
             p = offline / f"{src['id']}.{ext}"
             if p.exists():
                 data = p.read_bytes()
-                res = sheet_csv.parse_csv(data.decode("utf-8")) if ext == "csv" else rss.parse_feed(data)
+                if ext == "html":
+                    res = telegram.parse_page(data.decode("utf-8"), telegram.channel_of(src["url"]))
+                else:
+                    res = sheet_csv.parse_csv(data.decode("utf-8")) if ext == "csv" else rss.parse_feed(data)
                 res.http = 200
                 return res
         return FetchResult(ok=False, error="offline: no fixture")
@@ -70,6 +73,8 @@ def fetch_source(src: dict, prev: dict, offline: Path | None, have_items: bool) 
         if not url:
             return FetchResult(ok=False, error="missing_url: chưa có link CSV của Sheet")
         return sheet_csv.fetch(url)
+    if src["type"] == "telegram":
+        return telegram.fetch(src["url"])
     return FetchResult(ok=False, error=f"unknown_type: {src['type']}")
 
 
