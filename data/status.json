@@ -1,11 +1,11 @@
 {
- "last_run": "2026-12-18T16:18:28Z",
- "run_url": "https://github.com/bathanhn3/seo-dashboard/actions/runs/50336332298",
+ "last_run": "2026-12-18T22:05:01Z",
+ "run_url": "https://github.com/bathanhn3/seo-dashboard/actions/runs/50398008804",
  "sources": {
   "gsc": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -17,11 +17,11 @@
   "gss": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Fri, 18 Dec 2026 16:17:06 GMT",
+   "last_modified": "Fri, 18 Dec 2026 22:04:22 GMT",
    "items_in_feed": 2,
    "new_items": 0,
    "latest_item": "2026-12-18T10:10:19Z"
@@ -29,31 +29,31 @@
   "sej": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Fri, 18 Dec 2026 15:00:53 GMT",
+   "last_modified": "Fri, 18 Dec 2026 18:01:01 GMT",
    "items_in_feed": 20,
-   "new_items": 2,
+   "new_items": 0,
    "latest_item": "2026-12-18T14:01:14Z"
   },
   "ser": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Fri, 18 Dec 2026 15:15:37 GMT",
+   "last_modified": "Fri, 18 Dec 2026 17:14:53 GMT",
    "items_in_feed": 15,
-   "new_items": 11,
-   "latest_item": "2026-12-18T15:10:00Z"
+   "new_items": 1,
+   "latest_item": "2026-12-18T16:45:00Z"
   },
   "ahr": {
    "ok": true,
-   "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "http": 304,
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": "W/\"d2ef6c1f507210e2e1918b6e44068896\"",
@@ -65,7 +65,7 @@
   "sem": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -77,7 +77,7 @@
   "sgn": {
    "ok": true,
    "http": 304,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": "\"6de8926d8cce76b19db36af12240062b\"",
@@ -89,11 +89,11 @@
   "moz": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Fri, 18 Dec 2026 01:10:25 GMT",
+   "last_modified": "Fri, 18 Dec 2026 07:30:21 GMT",
    "items_in_feed": 10,
    "new_items": 0,
    "latest_item": "2026-12-14T08:00:00Z"
@@ -101,43 +101,43 @@
   "sel": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 10,
-   "new_items": 6,
-   "latest_item": "2026-12-18T15:00:00Z"
+   "new_items": 3,
+   "latest_item": "2026-12-18T17:13:28Z"
   },
   "bhw": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 150,
-   "new_items": 27,
-   "latest_item": "2026-12-18T15:11:42Z"
+   "new_items": 17,
+   "latest_item": "2026-12-18T21:21:07Z"
   },
   "reddit": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
-   "items_in_feed": 104,
-   "new_items": 1,
-   "latest_item": "2026-12-18T13:21:13Z"
+   "items_in_feed": 110,
+   "new_items": 6,
+   "latest_item": "2026-12-18T19:21:11Z"
   },
   "nghienseo": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-18T16:18:28Z",
+   "last_ok": "2026-12-18T22:05:01Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
