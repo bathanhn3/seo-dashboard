@@ -1,11 +1,11 @@
 {
- "last_run": "2026-12-24T00:27:08Z",
- "run_url": "https://github.com/bathanhn3/seo-dashboard/actions/runs/51472994025",
+ "last_run": "2026-12-24T08:55:46Z",
+ "run_url": "https://github.com/bathanhn3/seo-dashboard/actions/runs/51550130950",
  "sources": {
   "gsc": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -17,11 +17,11 @@
   "gss": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Thu, 24 Dec 2026 00:26:04 GMT",
+   "last_modified": "Thu, 24 Dec 2026 08:55:40 GMT",
    "items_in_feed": 1,
    "new_items": 0,
    "latest_item": "2026-12-18T10:10:19Z"
@@ -29,19 +29,19 @@
   "sej": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Thu, 24 Dec 2026 00:00:59 GMT",
+   "last_modified": "Thu, 24 Dec 2026 05:15:48 GMT",
    "items_in_feed": 20,
-   "new_items": 2,
-   "latest_item": "2026-12-23T23:22:03Z"
+   "new_items": 1,
+   "latest_item": "2026-12-24T01:08:15Z"
   },
   "ser": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -53,7 +53,7 @@
   "ahr": {
    "ok": true,
    "http": 304,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": "W/\"3f174ec91a1dc24a6f11d7245b3f5c83\"",
@@ -65,7 +65,7 @@
   "sem": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -76,12 +76,12 @@
   },
   "sgn": {
    "ok": true,
-   "http": 304,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "http": 200,
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
-   "etag": "\"bc86c7066e7efca600d816c6db15dbc9\"",
-   "last_modified": "Wed, 23 Dec 2026 09:09:07 GMT",
+   "etag": "\"090f758a4d15f0085a788124052b7f87\"",
+   "last_modified": "Thu, 24 Dec 2026 08:27:26 GMT",
    "items_in_feed": 10,
    "new_items": 0,
    "latest_item": "2026-12-10T06:20:09Z"
@@ -89,11 +89,11 @@
   "moz": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Wed, 23 Dec 2026 16:08:26 GMT",
+   "last_modified": "Thu, 24 Dec 2026 01:15:30 GMT",
    "items_in_feed": 10,
    "new_items": 0,
    "latest_item": "2026-12-21T08:00:00Z"
@@ -101,7 +101,7 @@
   "sel": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -113,31 +113,31 @@
   "bhw": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 150,
-   "new_items": 17,
-   "latest_item": "2026-12-23T23:46:31Z"
+   "new_items": 16,
+   "latest_item": "2026-12-24T08:20:09Z"
   },
   "reddit": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 150,
-   "new_items": 15,
-   "latest_item": "2026-12-23T23:21:17Z"
+   "new_items": 2,
+   "latest_item": "2026-12-24T01:21:12Z"
   },
   "nghienseo": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-24T00:27:08Z",
+   "last_ok": "2026-12-24T08:55:46Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
