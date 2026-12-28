@@ -41,8 +41,9 @@ def test_year_rollover():
 def test_small_parsers():
     assert fv.parse_algoroo(fv.html_text("<p>Organic</p><b>1.46×</b> High <span>13 Dec 2026</span>"), TODAY) == {"value": 1.46, "date": "2026-12-13"}
     assert fv.parse_seranking(fv.html_text("<p>Overall Volatility Score</p><b>34.3</b>"), TODAY)["value"] == 34.3
-    assert fv.parse_mangools(fv.html_text("<b>9.74</b><p>The changes are big</p>"), TODAY)["value"] == 9.74
-    assert fv.parse_mangools(fv.html_text("<b>12.52</b><span>13 Dec 2026</span><p>The changes are big</p>"), TODAY) == {"value": 12.52, "date": "2026-12-13"}
+    src = "<h3>Volatility</h3><b>0.65</b><span>26 Dec 2026</span><h3>Volatility</h3><b>0.72</b><span>26 Dec 2026</span>"
+    assert fv.parse_mangools(fv.html_text(src), TODAY) == {"value": 0.65, "date": "2026-12-26"}
+    assert fv.parse_mangools(fv.html_text("<a>SERP volatility is 0.65. Everything is in a normal range.</a>"), TODAY)["value"] == 0.65
     assert fv.parse_label_only(fv.html_text("<h3>Current Volatility</h3><b>High</b>"), TODAY)["label"] == "high"
 
 
@@ -98,8 +99,10 @@ def test_browser_json_parsers():
     assert fb.json_dataforseo(b, TODAY)["history"] == {"2026-12-15": 5.12}
     b = [("https://cognitiveseo.com/signals/files/data-prod/a_0_50_5-i.json", j.dumps({"data": [{"date": "2026-12-15", "r": 82}]}))]
     assert fb.json_cognitiveseo(b, TODAY)["value"] == 82
-    b = [("https://api.advancedwebranking.com/apiEndpoint", j.dumps({"code": 0, "message": j.dumps({"todayVolatility": 5.5})}))]
-    assert fb.json_awr(b, TODAY)["value"] == 5.5
+    b = [("https://api.advancedwebranking.com/apiEndpoint", j.dumps({"code": 0, "message": j.dumps({"todayVolatility": -7.8})})),
+         ("https://api.advancedwebranking.com/apiEndpoint", j.dumps({"code": 0, "message": {"details": {}, "body": {
+             "2026-12-26": {"ALL": 1.17}, "2026-12-27": {"ALL": 1}}}}))]
+    assert fb.json_awr(b, TODAY) == {"value": 1.0, "date": "2026-12-27", "history": {"2026-12-26": 1.17, "2026-12-27": 1.0}}
 
 
 def test_browser_text_patterns():
@@ -110,3 +113,12 @@ def test_browser_text_patterns():
              "dataforseo": ("SERP volatility for the last 30 days\n5.1 /10", 5.1)}
     for tid, (text, want) in cases.items():
         assert fb.parse_pattern(tools[tid], text, TODAY)["value"] == want, tid
+
+
+def test_wireboard_backfill_fills_gaps_only():
+    cfg = {"history_days": 120, "tools": [{"id": "moz", "name": "MozCast", "url": "https://m", "pattern": "x", "min": 50, "max": 140}]}
+    prev = {"tools": {"moz": {"history": {"2026-12-16": 127.0}}}}
+    now = datetime(2026, 12, 28, 1, tzinfo=timezone.utc)
+    d = fv.merge(prev, cfg, {}, None, now, {"moz": {"2026-12-15": 125.0, "2026-12-16": 999.0}})
+    assert d["tools"]["moz"]["history"] == {"2026-12-15": 125.0, "2026-12-16": 127.0}
+    assert d["tools"]["moz"]["min"] == 50

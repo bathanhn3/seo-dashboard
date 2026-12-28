@@ -12,7 +12,7 @@ const motion = () => document.documentElement.classList.contains("anim");
 const LV = {low: "Thấp", normal: "Bình thường", high: "Cao", very_high: "Rất cao"};
 const LVN = {low: 0, normal: 1, high: 2, very_high: 3};
 const RANGES = [[30, "30 ngày"], [60, "60 ngày"], [90, "90 ngày"]];
-const SERIES = 12; // số màu đường trong CSS (.s0 … .s11)
+const SERIES = 16; // số màu đường trong CSS (.s0 … .s15)
 const fmtDay = (iso, o) => new Date(iso + "T12:00:00Z").toLocaleDateString("vi-VN", Object.assign({day: "numeric", month: "numeric", timeZone: "UTC"}, o));
 const fmtNum = (v, max) => v == null ? "–" : v.toFixed(max <= 3 ? 2 : max <= 20 ? 1 : v % 1 ? 1 : 0).replace(".", ",");
 const ago = iso => {
@@ -48,9 +48,11 @@ function setupTheme() {
 }
 
 /* ---------- Dữ liệu ---------- */
-let D = null, tools = [], range = 30, hidden = new Set(), days = [], hover = -1;
+let COL = {}, D = null, tools = [], range = 30, hidden = new Set(), days = [], hover = -1;
 
-function norm(t, v) { return v == null || !t.max ? null : Math.max(0, Math.min(100, v / t.max * 100)); }
+function norm(t, v) { const lo = t.min || 0; return v == null || !t.max ? null : Math.max(0, Math.min(100, (v - lo) / (t.max - lo) * 100)); }
+// Có số trong 90 ngày gần nhất: chỉ những công cụ này mới vẽ đường và có nút trong chú thích
+function recent(t) { const l = latest(t); return !!l && (Date.parse(D.updated) - Date.parse(l.day + "T00:00:00Z")) / 864e5 <= 90; }
 function lastDays(n) {
   const end = new Date(Date.parse(D.updated)), out = [];
   for (let i = n - 1; i >= 0; i--) out.push(new Date(end.getTime() - i * 864e5).toISOString().slice(0, 10));
@@ -127,7 +129,7 @@ function drawChart() {
   days.forEach((d, i) => { if ((n - 1 - i) % step === 0) el("text", {x: x(i), y: H - 8, class: "ax", "text-anchor": "middle"}, svg).textContent = fmtDay(d); });
   // Đường
   tools.forEach((t, si) => {
-    if (!t.max || hidden.has(t.id)) return;
+    if (!t.max || hidden.has(t.id) || !recent(t)) return;
     let d = "", pen = false;
     days.forEach((day, i) => {
       const v = norm(t, t.history[day]);
@@ -136,12 +138,12 @@ function drawChart() {
       pen = true;
     });
     if (!d) return;
-    const p = el("path", {d, class: `line s${si % SERIES}${t.aggregate ? " agg" : ""}`}, svg);
+    const p = el("path", {d, class: `line s${COL[t.id] ?? si % SERIES}${t.aggregate ? " agg" : ""}`}, svg);
     if (motion()) { const L = p.getTotalLength(); p.setAttribute("stroke-dasharray", L); p.setAttribute("stroke-dashoffset", L); p.classList.add("draw"); requestAnimationFrame(() => requestAnimationFrame(() => p.setAttribute("stroke-dashoffset", 0))); }
     days.forEach((day, i) => {
       const v = norm(t, t.history[day]);
       if (v != null && (i === n - 1 || t.history[days[i + 1]] == null) && (i === 0 || t.history[days[i - 1]] == null || i === n - 1))
-        el("circle", {cx: x(i), cy: y(v), r: t.aggregate ? 4 : 3, class: `dot s${si % SERIES}`}, svg);
+        el("circle", {cx: x(i), cy: y(v), r: t.aggregate ? 4 : 3, class: `dot s${COL[t.id] ?? si % SERIES}`}, svg);
     });
   });
   el("line", {x1: 0, x2: 0, y1: P.t, y2: P.t + ih, class: "cursor", id: "cur", visibility: "hidden"}, svg);
@@ -164,7 +166,7 @@ function showTip(i, announce) {
   const ups = D.google_updates.filter(u => u.start <= day && (u.end || "9999") >= day);
   tip.innerHTML = `<b>${esc(fmtDay(day, {weekday: "short", year: "numeric"}))}</b>` +
     ups.map(u => `<span class="tu">${esc(u.title)}</span>`).join("") +
-    (rows.length ? `<ul>${rows.map(r => `<li><i class="sw s${r.si % SERIES}"></i>${esc(r.t.name)}<span>${fmtNum(r.v, r.t.max)}<small>/${r.t.max}</small></span></li>`).join("")}</ul>` : `<p>Chưa có số ngày này</p>`);
+    (rows.length ? `<ul>${rows.map(r => `<li><i class="sw s${COL[r.t.id] ?? r.si % SERIES}"></i>${esc(r.t.name)}<span>${fmtNum(r.v, r.t.max)}<small>/${r.t.max}</small></span></li>`).join("")}</ul>` : `<p>Chưa có số ngày này</p>`);
   tip.hidden = false;
   const bw = $("cbox").clientWidth, px = geo.x(i) / geo.W * bw;
   tip.classList.toggle("left", px > bw * .6);
@@ -200,7 +202,7 @@ function controls() {
     $("ranges").querySelectorAll("[data-r]").forEach(x => { const on = +x.dataset.r === range; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
     drawChart();
   });
-  $("legend").innerHTML = tools.map((t, si) => t.max ? `<button type="button" class="lg" data-t="${esc(t.id)}" aria-pressed="true"><i class="sw s${si % SERIES}${t.aggregate ? " agg" : ""}"></i>${esc(t.name)}</button>` : "").join("");
+  $("legend").innerHTML = tools.map((t, si) => t.max && recent(t) ? `<button type="button" class="lg" data-t="${esc(t.id)}" aria-pressed="true"><i class="sw s${COL[t.id] ?? si % SERIES}${t.aggregate ? " agg" : ""}"></i>${esc(t.name)}</button>` : "").join("");
   $("legend").addEventListener("click", e => {
     const b = e.target.closest("[data-t]"); if (!b) return;
     const id = b.dataset.t, off = !hidden.has(id);
@@ -214,7 +216,7 @@ function controls() {
 function spark(t, si) {
   const ds = lastDays(30), W = 120, H = 34, bw = W / ds.length;
   const bars = ds.map((d, i) => { const v = norm(t, t.history[d]); if (v == null) return ""; const h = Math.max(2, v / 100 * H); return `<rect x="${(i * bw).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${h.toFixed(1)}"${i === ds.length - 1 || t.history[ds[i + 1]] == null ? ' class="cur"' : ""}/>`; }).join("");
-  return bars ? `<svg class="spark s${si % SERIES}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars}</svg>` : "";
+  return bars ? `<svg class="spark s${COL[t.id] ?? si % SERIES}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars}</svg>` : "";
 }
 function cards() {
   const parsed = tools.filter(t => t.parsed);
@@ -253,6 +255,8 @@ async function load() {
   }
   tools = Object.entries(D.tools).map(([id, t]) => Object.assign({id, history: {}}, t));
   D.google_updates = D.google_updates || [];
+  // Mỗi công cụ có đường trên biểu đồ một màu riêng (đánh số theo thứ tự công cụ còn số)
+  tools.filter(t => t.max && recent(t)).forEach((t, i) => { COL[t.id] = i % SERIES; });
   stats(); controls(); drawChart(); cards();
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"}) : null;
   document.querySelectorAll("[data-i]").forEach(n => n.style.setProperty("--d", n.dataset.i * 60 + "ms"));

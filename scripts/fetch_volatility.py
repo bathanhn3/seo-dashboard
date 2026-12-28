@@ -135,17 +135,14 @@ def parse_seranking(text: str, today: date) -> dict:
 
 
 def parse_mangools(text: str, today: date) -> dict:
-    # Số dạng 9.74 (luôn có phần thập phân) gần nhất trước câu "The changes are…"; bỏ qua năm như 2026
+    """Trang Mangools in 2 khối "Volatility 0.65 26 Dec 2026" (desktop rồi mobile): lấy khối đầu (desktop)."""
     f = flat(text)
-    m = re.search(r"(?:The changes are|Changes are)", f, re.I)
-    if not m:
-        return {"value": None}
-    nums = list(re.finditer(r"(?<![\d.,])(\d{1,2}[.,]\d{1,2})(?![\d.,])", f[max(0, m.start() - 160):m.start()]))
-    if not nums:
-        return {"value": None}
-    d = re.search(r"(\d{1,2})\s+" + MON + r"\s+(20\d\d)", f[max(0, m.start() - 160):m.end() + 80])
-    day = resolve_day(d.group(2), d.group(1), d.group(3), today) if d else None
-    return {"value": num(nums[-1].group(1)), "date": day.isoformat() if day else None}
+    m = re.search(r"Volatility\s+(\d+[.,]\d+)\s+(\d{1,2})\s+" + MON + r"\s+(20\d\d)", f, re.I)
+    if m:
+        d = resolve_day(m.group(3), m.group(2), m.group(4), today)
+        return {"value": num(m.group(1)), "date": d.isoformat() if d else None}
+    m = re.search(r"SERP volatility is\s+(\d+[.,]\d+)", f, re.I)
+    return {"value": num(m.group(1))} if m else {"value": None}
 
 
 LABELS = [("very high", "very_high"), ("extreme", "very_high"), ("high", "high"), ("medium", "normal"),
@@ -175,6 +172,23 @@ def band(value: float | None, bands: list | None) -> str | None:
         if value >= cut:
             lvl = name
     return lvl
+
+
+# ---------- Wireboard: số gốc từng ngày của các công cụ nó gộp ----------
+WB_PROVIDERS = "https://wireboard.io/api/serp/providers-range?start_date={start}&end_date={end}"
+
+
+def fetch_wireboard_providers(session: requests.Session, today: date, days: int = 30) -> dict[str, dict[str, float]]:
+    """{tên provider: {ngày: raw_score}}. raw_score là số theo thang gốc của công cụ (Moz 106°, Serpstat 52%...)."""
+    url = WB_PROVIDERS.format(start=(today - timedelta(days=days)).isoformat(), end=today.isoformat())
+    r = session.get(url, timeout=25, headers={"Accept": "application/json"})
+    r.raise_for_status()
+    out: dict[str, dict[str, float]] = {}
+    for row in r.json():
+        if row.get("raw_score") is None or not row.get("date"):
+            continue
+        out.setdefault(row["provider"], {})[row["date"][:10]] = round(float(row["raw_score"]), 2)
+    return out
 
 
 # ---------- Google update ----------
@@ -240,7 +254,9 @@ def load_config() -> dict:
     return cfg
 
 
-def merge(prev: dict, cfg: dict, results: dict, updates: list[dict] | None, now: datetime) -> dict:
+def merge(prev: dict, cfg: dict, results: dict, updates: list[dict] | None, now: datetime,
+          backfill: dict[str, dict[str, float]] | None = None) -> dict:
+    """backfill: {id: {ngày: số}} chỉ lấp ngày còn trống (số gốc của công cụ lưu ở Wireboard), không ghi đè."""
     today = now.date().isoformat()
     cutoff = (now.date() - timedelta(days=cfg.get("history_days", 120))).isoformat()
     prev_tools = prev.get("tools", {})
@@ -250,8 +266,8 @@ def merge(prev: dict, cfg: dict, results: dict, updates: list[dict] | None, now:
         old = prev_tools.get(tid, {})
         hist = dict(old.get("history", {}))
         res = results.get(tid)
-        entry = {k: t[k] for k in ("name", "url", "max", "bands", "aggregate", "note") if k in t}
-        entry["parsed"] = bool(t.get("parse") or t.get("json") or t.get("pattern") or t.get("label_pattern"))
+        entry = {k: t[k] for k in ("name", "url", "min", "max", "bands", "aggregate", "note") if k in t}
+        entry["parsed"] = bool(t.get("parse") or t.get("json") or t.get("pattern") or t.get("label_pattern") or t.get("wireboard"))
         if res is None:  # không tải lần này (không có parser, hoặc chưa tới giờ)
             entry.update({k: old[k] for k in ("value", "label", "ok", "error", "last_ok", "checked") if k in old})
         else:
@@ -266,6 +282,8 @@ def merge(prev: dict, cfg: dict, results: dict, updates: list[dict] | None, now:
                           "last_ok": now.strftime("%Y-%m-%dT%H:%M:%SZ") if ok else old.get("last_ok")})
             if not ok:  # giữ số lần trước để trang vẫn có cái hiện, đánh dấu cũ
                 entry.update({k: old[k] for k in ("value", "label") if k in old})
+        for d, v in ((backfill or {}).get(tid) or {}).items():
+            hist.setdefault(d, v)
         entry["history"] = {d: hist[d] for d in sorted(hist) if d >= cutoff}
         tools[tid] = entry
     ups = {u["id"]: u for u in prev.get("google_updates", [])}
@@ -311,13 +329,33 @@ def main(argv=None) -> int:
         results[t["id"]] = res
         print(f"  {t['id']:<11} value={res.get('value')} label={res.get('label')} "
               f"history={len(res.get('history') or {})} {res.get('error') or ''}")
+    backfill: dict[str, dict[str, float]] = {}
+    try:
+        wb = fetch_wireboard_providers(s, now.date())
+        print(f"  wireboard providers: {', '.join(f'{k}={len(v)}' for k, v in wb.items())}")
+        for t in cfg["tools"]:
+            series = wb.get(t.get("wireboard") or "")
+            if not series:
+                continue
+            last = max(series)
+            only_wb = not (t.get("parse") or t.get("json") or t.get("pattern") or t.get("label_pattern"))
+            if only_wb:  # công cụ chỉ đọc được qua Wireboard (Serpstat)
+                results[t["id"]] = {"value": series[last], "date": last, "history": series}
+            else:
+                backfill[t["id"]] = series
+                res = results.get(t["id"])
+                if res is not None and res.get("value") is None:  # Wincher chỉ có nhãn: lấy số từ Wireboard
+                    res.update({"value": series[last], "date": last})
+                    res.pop("error", None)
+    except Exception as e:  # noqa: BLE001
+        print(f"  wireboard providers lỗi: {e}", file=sys.stderr)
     try:
         updates = fetch_google_updates(s, cfg["google_updates"]["url"])
         print(f"  google updates: {len(updates)}")
     except Exception as e:  # noqa: BLE001
         print(f"  google updates lỗi: {e}", file=sys.stderr)
         updates = None
-    data = merge(prev, cfg, results, updates, now)
+    data = merge(prev, cfg, results, updates, now, backfill)
     if os.environ.get("GITHUB_OUTPUT"):  # báo cho bước trình duyệt chạy tiếp
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
             f.write("due=true\n")

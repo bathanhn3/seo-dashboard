@@ -75,15 +75,15 @@ def json_cognitiveseo(bodies, today):
 
 
 def json_awr(bodies, today):
+    """apiEndpoint trả {details, body: {ngày: {ALL: số}}} cho biểu đồ 30 ngày (thang 0-10, vạch medium 4, high 7).
+    Không dùng todayVolatility: đó là mức tăng giảm so với hôm trước, có thể âm."""
     for d in _find(bodies, "api.advancedwebranking.com"):
         msg = d.get("message") if isinstance(d, dict) else None
-        if isinstance(msg, str) and "todayVolatility" in msg:
-            try:
-                v = json.loads(msg).get("todayVolatility")
-            except ValueError:
-                continue
-            if v is not None:
-                return {"value": float(v)}
+        if isinstance(msg, dict) and isinstance(msg.get("body"), dict):
+            pts = [(day, (v or {}).get("ALL")) for day, v in msg["body"].items()]
+            res = _series(pts, today)
+            if res.get("value") is not None:
+                return res
     return {"value": None}
 
 
