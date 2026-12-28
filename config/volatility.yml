@@ -140,8 +140,8 @@ tools:
     url: https://serpstat.com/projects/search-engine-storm/
     wireboard: Serpstat
     min: 15
-    max: 55
-    bands: [45, 50, 55]   # trang Serpstat: thấp <=45%, vừa 45-50%, cao >50%
+    max: 75               # Wireboard cắt ở 55, nhưng số thật lên tới ~67
+    bands: [45, 50, 60]   # trang Serpstat: thấp <=45%, vừa 45-50%, cao >50%
 
 google_updates:
   url: https://status.search.google.com/incidents.json

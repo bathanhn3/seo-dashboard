@@ -51,8 +51,8 @@ function setupTheme() {
 let COL = {}, D = null, tools = [], range = 30, hidden = new Set(), days = [], hover = -1;
 
 function norm(t, v) { const lo = t.min || 0; return v == null || !t.max ? null : Math.max(0, Math.min(100, (v - lo) / (t.max - lo) * 100)); }
-// Có số trong 90 ngày gần nhất: chỉ những công cụ này mới vẽ đường và có nút trong chú thích
-function recent(t) { const l = latest(t); return !!l && (Date.parse(D.updated) - Date.parse(l.day + "T00:00:00Z")) / 864e5 <= 90; }
+// Có số trong 7 ngày gần nhất: chỉ những công cụ này mới vẽ đường và có nút trong chú thích
+function recent(t) { const l = latest(t); return !!l && (Date.parse(D.updated) - Date.parse(l.day + "T00:00:00Z")) / 864e5 <= 7; }
 function lastDays(n) {
   const end = new Date(Date.parse(D.updated)), out = [];
   for (let i = n - 1; i >= 0; i--) out.push(new Date(end.getTime() - i * 864e5).toISOString().slice(0, 10));

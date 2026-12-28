@@ -955,11 +955,11 @@
    "name": "Serpstat",
    "url": "https://serpstat.com/projects/search-engine-storm/",
    "min": 15,
-   "max": 55,
+   "max": 75,
    "bands": [
     45,
     50,
-    55
+    60
    ],
    "parsed": true,
    "value": 61.53,
