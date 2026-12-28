@@ -1,11 +1,11 @@
 {
- "last_run": "2026-12-28T06:46:41Z",
- "run_url": "https://github.com/bathanhn3/seo-dashboard/actions/runs/52242158955",
+ "last_run": "2026-12-28T19:08:54Z",
+ "run_url": "https://github.com/bathanhn3/seo-dashboard/actions/runs/52365307698",
  "sources": {
   "gsc": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
@@ -17,11 +17,11 @@
   "gss": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Mon, 28 Dec 2026 06:45:10 GMT",
+   "last_modified": "Mon, 28 Dec 2026 19:08:04 GMT",
    "items_in_feed": 1,
    "new_items": 0,
    "latest_item": "2026-12-18T10:10:19Z"
@@ -29,32 +29,31 @@
   "sej": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
-   "last_error": "stale: bài mới nhất đã 76 giờ",
+   "last_ok": "2026-12-28T19:08:54Z",
+   "last_error": null,
    "consecutive_failures": 0,
-   "etag": null,
-   "last_modified": "Mon, 28 Dec 2026 05:15:11 GMT",
+   "etag": "W/\"051f2caeb9bf5dce6f1e49fde452ba8a954aaec8\"",
+   "last_modified": "Mon, 28 Dec 2026 18:01:06 GMT",
    "items_in_feed": 20,
-   "new_items": 0,
-   "latest_item": "2026-12-25T02:25:03Z",
-   "stale": true
+   "new_items": 2,
+   "latest_item": "2026-12-28T10:17:44Z"
   },
   "ser": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Sun, 27 Dec 2026 19:18:25 GMT",
+   "last_modified": "Mon, 28 Dec 2026 15:53:57 GMT",
    "items_in_feed": 15,
-   "new_items": 0,
-   "latest_item": "2026-12-27T18:24:00Z"
+   "new_items": 7,
+   "latest_item": "2026-12-28T15:00:00Z"
   },
   "ahr": {
    "ok": true,
    "http": 304,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": "W/\"3f174ec91a1dc24a6f11d7245b3f5c83\"",
@@ -66,19 +65,19 @@
   "sem": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 20,
-   "new_items": 0,
-   "latest_item": "2026-12-23T11:10:00Z"
+   "new_items": 4,
+   "latest_item": "2026-12-28T12:43:00Z"
   },
   "sgn": {
    "ok": true,
    "http": 304,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": "\"1b2d1433254dcebe9a88e6f8372a802d\"",
@@ -89,12 +88,12 @@
   },
   "moz": {
    "ok": true,
-   "http": 304,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "http": 200,
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
-   "last_modified": "Sun, 27 Dec 2026 23:50:11 GMT",
+   "last_modified": "Mon, 28 Dec 2026 02:11:51 GMT",
    "items_in_feed": 10,
    "new_items": 0,
    "latest_item": "2026-12-21T08:00:00Z"
@@ -102,44 +101,43 @@
   "sel": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
-   "last_error": "stale: bài mới nhất đã 79 giờ",
+   "last_ok": "2026-12-28T19:08:54Z",
+   "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 10,
-   "new_items": 0,
-   "latest_item": "2026-12-24T23:20:50Z",
-   "stale": true
+   "new_items": 2,
+   "latest_item": "2026-12-28T13:00:00Z"
   },
   "bhw": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 150,
-   "new_items": 16,
-   "latest_item": "2026-12-28T06:19:34Z"
+   "new_items": 26,
+   "latest_item": "2026-12-28T18:13:33Z"
   },
   "reddit": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
    "last_modified": null,
    "items_in_feed": 148,
-   "new_items": 3,
-   "latest_item": "2026-12-28T06:21:11Z"
+   "new_items": 4,
+   "latest_item": "2026-12-28T18:21:12Z"
   },
   "nghienseo": {
    "ok": true,
    "http": 200,
-   "last_ok": "2026-12-28T06:46:41Z",
+   "last_ok": "2026-12-28T19:08:54Z",
    "last_error": null,
    "consecutive_failures": 0,
    "etag": null,
