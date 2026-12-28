@@ -138,17 +138,18 @@ function drawChart() {
       pen = true;
     });
     if (!d) return;
-    const p = el("path", {d, class: `line s${COL[t.id] ?? si % SERIES}${t.aggregate ? " agg" : ""}`}, svg);
+    const p = el("path", {d, "data-t": t.id, class: `line s${COL[t.id] ?? si % SERIES}${t.aggregate ? " agg" : ""}`}, svg);
     if (motion()) { const L = p.getTotalLength(); p.setAttribute("stroke-dasharray", L); p.setAttribute("stroke-dashoffset", L); p.classList.add("draw"); requestAnimationFrame(() => requestAnimationFrame(() => p.setAttribute("stroke-dashoffset", 0))); }
     days.forEach((day, i) => {
       const v = norm(t, t.history[day]);
       if (v != null && (i === n - 1 || t.history[days[i + 1]] == null) && (i === 0 || t.history[days[i - 1]] == null || i === n - 1))
-        el("circle", {cx: x(i), cy: y(v), r: t.aggregate ? 4 : 3, class: `dot s${COL[t.id] ?? si % SERIES}`}, svg);
+        el("circle", {cx: x(i), cy: y(v), r: t.aggregate ? 4 : 3, "data-t": t.id, class: `dot s${COL[t.id] ?? si % SERIES}`}, svg);
     });
   });
   el("line", {x1: 0, x2: 0, y1: P.t, y2: P.t + ih, class: "cursor", id: "cur", visibility: "hidden"}, svg);
   svg.setAttribute("aria-label", chartSummary());
   if (hover >= 0) showTip(Math.min(hover, n - 1), false);
+  setFocus(focusId);
 }
 function chartSummary() {
   const parts = tools.filter(t => t.max && !hidden.has(t.id)).map(t => { const l = latest(t); return l ? `${t.name} ${fmtNum(l.v, t.max)} trên ${t.max}` : ""; }).filter(Boolean);
@@ -166,24 +167,42 @@ function showTip(i, announce) {
   const ups = D.google_updates.filter(u => u.start <= day && (u.end || "9999") >= day);
   tip.innerHTML = `<b>${esc(fmtDay(day, {weekday: "short", year: "numeric"}))}</b>` +
     ups.map(u => `<span class="tu">${esc(u.title)}</span>`).join("") +
-    (rows.length ? `<ul>${rows.map(r => `<li><i class="sw s${COL[r.t.id] ?? r.si % SERIES}"></i>${esc(r.t.name)}<span>${fmtNum(r.v, r.t.max)}<small>/${r.t.max}</small></span></li>`).join("")}</ul>` : `<p>Chưa có số ngày này</p>`);
+    (rows.length ? `<ul>${rows.map(r => `<li data-t="${esc(r.t.id)}"${r.t.id === focusId ? ' class="hl"' : ""}><i class="sw s${COL[r.t.id] ?? r.si % SERIES}"></i>${esc(r.t.name)}<span>${fmtNum(r.v, r.t.max)}<small>/${r.t.max}</small></span></li>`).join("")}</ul>` : `<p>Chưa có số ngày này</p>`);
   tip.hidden = false;
   const bw = $("cbox").clientWidth, px = geo.x(i) / geo.W * bw;
   tip.classList.toggle("left", px > bw * .6);
   tip.style.setProperty("--x", px + "px"); // CSSOM được phép dưới CSP, thuộc tính style="" thì không
   if (announce) $("live").textContent = `${fmtDay(day)}: ` + (rows.map(r => `${r.t.name} ${fmtNum(r.v, r.t.max)}`).join(", ") || "chưa có số");
 }
+/* Làm nổi 1 đường (rê chuột vào tên trong chú thích hoặc lại gần đường trên biểu đồ), các đường khác mờ đi */
+let focusId = null;
+function setFocus(id) {
+  focusId = id && !hidden.has(id) ? id : null;
+  const svg = $("chart");
+  svg.classList.toggle("focus", !!focusId);
+  svg.querySelectorAll("[data-t]").forEach(n => n.classList.toggle("hl", n.dataset.t === focusId));
+  const top = svg.querySelector(`path.line[data-t="${focusId}"]`), cur = $("cur");
+  if (top && cur) svg.insertBefore(top, cur); // vẽ đè lên các đường khác
+  document.querySelectorAll("#legend .lg, #tip li[data-t]").forEach(n => n.classList.toggle("hl", n.dataset.t === focusId));
+  $("legend").classList.toggle("focus", !!focusId);
+}
+function nearest(i, py) { // công cụ có điểm gần con trỏ nhất theo chiều dọc ở ngày i (trong 18px)
+  let best = null, bd = 18;
+  valuesOn(days[i]).forEach(r => { const d = Math.abs(geo.y(r.n) - py); if (d < bd) { bd = d; best = r.t.id; } });
+  return best;
+}
 function hideTip() { hover = -1; $("tip").hidden = true; const c = $("cur"); if (c) c.setAttribute("visibility", "hidden"); }
 function setupChart() {
   const svg = $("chart");
   const pick = e => {
     const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * geo.W;
-    const i = Math.round((sx - geo.P.l) / ((geo.W - geo.P.l - geo.P.r) / Math.max(1, geo.n - 1)));
-    showTip(Math.max(0, Math.min(geo.n - 1, i)), false);
+    const i = Math.max(0, Math.min(geo.n - 1, Math.round((sx - geo.P.l) / ((geo.W - geo.P.l - geo.P.r) / Math.max(1, geo.n - 1)))));
+    setFocus(nearest(i, (e.clientY - r.top) / r.height * geo.H));
+    showTip(i, false);
   };
   svg.addEventListener("pointermove", pick);
   svg.addEventListener("pointerdown", pick);
-  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideTip(); });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hideTip(); setFocus(null); } });
   svg.addEventListener("keydown", e => {
     const k = {ArrowLeft: -1, ArrowRight: 1, Home: -1e3, End: 1e3}[e.key];
     if (e.key === "Escape") return hideTip();
@@ -203,11 +222,17 @@ function controls() {
     drawChart();
   });
   $("legend").innerHTML = tools.map((t, si) => t.max && recent(t) ? `<button type="button" class="lg" data-t="${esc(t.id)}" aria-pressed="true"><i class="sw s${COL[t.id] ?? si % SERIES}${t.aggregate ? " agg" : ""}"></i>${esc(t.name)}</button>` : "").join("");
+  const lgFocus = e => { const b = e.target.closest("[data-t]"); setFocus(b ? b.dataset.t : null); };
+  $("legend").addEventListener("pointerover", lgFocus);
+  $("legend").addEventListener("focusin", lgFocus);
+  $("legend").addEventListener("pointerleave", () => setFocus(null));
+  $("legend").addEventListener("focusout", e => { if (!$("legend").contains(e.relatedTarget)) setFocus(null); });
   $("legend").addEventListener("click", e => {
     const b = e.target.closest("[data-t]"); if (!b) return;
     const id = b.dataset.t, off = !hidden.has(id);
     off ? hidden.add(id) : hidden.delete(id);
     b.setAttribute("aria-pressed", !off);
+    focusId = off ? null : id;
     drawChart();
   });
 }

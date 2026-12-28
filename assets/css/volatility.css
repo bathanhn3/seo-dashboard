@@ -40,6 +40,15 @@
 #chart .line.agg{stroke-width:3.4;opacity:1}
 #chart .line.draw{transition:stroke-dashoffset 1.4s var(--ease-io)}
 #chart .dot{fill:var(--c);stroke:var(--card);stroke-width:2}
+/* Làm nổi 1 đường */
+#chart .line,#chart .dot{transition:opacity .18s,stroke-width .18s}
+#chart.focus .line:not(.hl),#chart.focus .dot:not(.hl){opacity:.12}
+#chart.focus .line.hl{opacity:1;stroke-width:3.6}
+#chart.focus .dot.hl{r:5}
+.legend.focus .lg:not(.hl){opacity:.5}
+.lg.hl{border-color:var(--c-hl,var(--ink));box-shadow:0 0 0 1px var(--ink) inset}
+.tip li.hl{font-weight:700}
+.tip li.hl span{color:#ffd23f}
 #chart .cursor{stroke:var(--ink);stroke-width:1;opacity:.5}
 .tip{position:absolute;top:56px;left:var(--x,50%);transform:translateX(14px);min-width:200px;max-width:260px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px;box-shadow:0 18px 36px -16px rgba(0,0,0,.55);pointer-events:none;z-index:2}
 .tip.left{transform:translateX(calc(-100% - 14px))}
