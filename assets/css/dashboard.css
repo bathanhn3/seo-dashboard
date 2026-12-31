@@ -224,6 +224,22 @@ aside h3 span{text-transform:none;letter-spacing:0;font-family:"Be Vietnam Pro",
 .item p{margin:0 0 10px;color:var(--mute);font-size:16px;max-width:72ch}
 .by{font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .by strong{font-weight:600}
+/* Nhãn nguồn: màu chính của từng nền tảng (dò bằng scripts/brand_colors.py), chữ đen/trắng theo độ tương phản */
+.srcb{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12.5px;font-weight:600;line-height:1.45;letter-spacing:.01em;background:var(--sc,var(--paper));color:var(--st,var(--ink));white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:.08em}
+.srcb[data-src=gsc]{--sc:#1a73e8;--st:#fff}
+.srcb[data-src=gss]{--sc:#245dc1;--st:#fff}
+.srcb[data-src=sej]{--sc:#5ec92a;--st:#0b0b10}
+.srcb[data-src=ser]{--sc:#7fb806;--st:#0b0b10}
+.srcb[data-src=ahr]{--sc:#ff8d00;--st:#0b0b10}
+.srcb[data-src=sem]{--sc:#b880ff;--st:#0b0b10}
+.srcb[data-src=sgn]{--sc:#004aef;--st:#fff}
+.srcb[data-src=moz]{--sc:#4dbdeb;--st:#0b0b10}
+.srcb[data-src=sel]{--sc:#0093ff;--st:#0b0b10}
+.srcb[data-src=bhw]{--sc:#0b0b0b;--st:#fff;box-shadow:0 0 0 1px light-dark(transparent,#ffffff40)}
+.srcb[data-src=reddit]{--sc:#ff4500;--st:#0b0b10}
+.srcb[data-src=nghienseo]{--sc:#0866ff;--st:#fff}
+.also small .srcb,.more-src small .srcb{font-size:11.5px}
+
 .by a{display:inline-flex;align-items:center;gap:6px;color:var(--gdeep);font-weight:600;text-decoration:none}.by a:hover{text-decoration:underline}
 .lang{font-family:var(--mono);font-size:12px;border:1px solid var(--edge);border-radius:4px;padding:0 6px;color:var(--mute)}
 details.more-src{margin-top:8px;font-size:14px}
@@ -341,6 +357,7 @@ footer .wrap.fine{display:flex;flex-wrap:wrap;justify-content:space-between;alig
 #feed.compact .item h3{font-size:18px;margin:0 0 2px;line-height:1.3}
 #feed.compact .by{font-size:13px;color:var(--mute);gap:8px}
 #feed.compact .by strong{font-weight:400}
+#feed.compact .srcb{font-size:12px;padding:1px 7px}
 .alson{display:none}#feed.compact .alson{display:inline}
 @media(max-width:600px){#feed.compact .item{grid-template-columns:minmax(0,1fr);gap:2px}#feed.compact .date{flex-direction:row;gap:6px}}
 @media print{.anim [data-reveal],.anim .hero .rv,.anim .lead-h{opacity:1!important;transform:none!important;clip-path:none!important}.ticker,.progress,header{display:none}}

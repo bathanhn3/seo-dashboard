@@ -124,6 +124,7 @@ function start(NEWS, STATUS, KB) {
   }
   const isHot = n => !!n.hot && hrs(n.published) <= HOT_HOURS;
   const srcName = k => SRC[k]?.name || k;
+  const srcTag = k => `<span class="srcb" data-src="${esc(k)}">${esc(srcName(k))}</span>`; // nhãn màu theo nền tảng
   const srcOk = k => { const s = SRC_STATUS[k]; return !s || (s.ok && !s.stale); };
 
   /* Trạng thái lọc, đọc từ URL để chia sẻ link. Chủ đề chọn được nhiều (?tag=a,b), hiện tin thuộc BẤT KỲ chủ đề nào đã chọn */
@@ -173,9 +174,9 @@ function start(NEWS, STATUS, KB) {
     $("lead").innerHTML = `<span class="kicker rv" data-i="0"><span class="live" aria-hidden="true"></span>${isHot(lead) ? "Tin quan trọng" : "Tin mới"} · ${esc(lead.tags[0] ? tl(lead.tags[0]) : srcName(lead.source))}</span>
 <h2 class="lead-h"><a ${ext(lead.url)} data-read="${esc(lead.id)}">${esc(lead.title)}${RD}</a></h2>
 ${lead.summary ? `<p class="rv" data-i="1">${esc(lead.summary)}</p>` : ""}
-<div class="meta rv" data-i="2"><a class="btn" ${ext(lead.url)} tabindex="-1" aria-hidden="true">Đọc bài gốc ${ARR}</a><span>${esc(srcName(lead.source))} · ${esc(rel(lead.published))}</span></div>
-${leadAlso.length ? `<div class="also rv" data-i="3"><b>Cùng tin này từ</b>${leadAlso.map(a => `<a ${ext(a.url)}>${esc(a.title)}<small>${esc(srcName(a.source))}</small>${NT}</a>`).join("")}</div>` : ""}
-${others.length ? `<div class="also rv" data-i="4"><b>Tin quan trọng khác</b>${others.map(n => `<a ${ext(n.url)} data-read="${esc(n.id)}">${esc(n.title)}<small>${esc(srcName(n.source))}</small>${RD}</a>`).join("")}</div>` : ""}`;
+<div class="meta rv" data-i="2"><a class="btn" ${ext(lead.url)} tabindex="-1" aria-hidden="true">Đọc bài gốc ${ARR}</a><span>${srcTag(lead.source)} · ${esc(rel(lead.published))}</span></div>
+${leadAlso.length ? `<div class="also rv" data-i="3"><b>Cùng tin này từ</b>${leadAlso.map(a => `<a ${ext(a.url)}>${esc(a.title)}<small>${srcTag(a.source)}</small>${NT}</a>`).join("")}</div>` : ""}
+${others.length ? `<div class="also rv" data-i="4"><b>Tin quan trọng khác</b>${others.map(n => `<a ${ext(n.url)} data-read="${esc(n.id)}">${esc(n.title)}<small>${srcTag(n.source)}</small>${RD}</a>`).join("")}</div>` : ""}`;
   } else {
     $("lead").innerHTML = '<span class="kicker rv" data-i="0">Chưa có tin</span><h2 class="lead-h">Dữ liệu đang được lấy lần đầu</h2><p class="rv" data-i="1">Tin sẽ xuất hiện sau lần chạy tự động kế tiếp (mỗi 2 giờ).</p>';
   }
@@ -215,8 +216,8 @@ ${others.length ? `<div class="also rv" data-i="4"><b>Tin quan trọng khác</b>
 <div><div class="tags">${hot ? '<span class="label flag"><span aria-hidden="true">★ </span>Quan trọng</span>' : ""}${forum ? '<span class="label forum">Diễn đàn</span>' : ""}${n.tags.map(x => `<button type="button" class="tag" data-tag="${esc(x)}" aria-pressed="${st.tags.has(x)}"><span class="sr">Lọc chủ đề </span>${esc(tl(x))}</button>`).join("")}</div>
 <h3><a ${ext(n.url)} data-read="${esc(n.id)}">${hl(n.title)}${RD}</a></h3>
 ${n.summary ? `<p>${hl(n.summary)}</p>` : ""}
-<div class="by"><strong>${esc(srcName(n.source))}</strong><span class="lang">${esc(langName(n.lang))}</span><a ${ext(n.url)} tabindex="-1" aria-hidden="true">Đọc bài gốc ${ARR}</a>${n.also?.length ? `<span class="alson">+${n.also.length} nguồn khác</span>` : ""}</div>
-${n.also?.length ? `<details class="more-src"><summary>+${n.also.length} nguồn khác cùng đưa tin</summary><ul>${n.also.map(a => `<li><a ${ext(a.url)}>${esc(a.title)}${NT}</a><small>${esc(srcName(a.source))}</small></li>`).join("")}</ul></details>` : ""}
+<div class="by">${srcTag(n.source)}<span class="lang">${esc(langName(n.lang))}</span><a ${ext(n.url)} tabindex="-1" aria-hidden="true">Đọc bài gốc ${ARR}</a>${n.also?.length ? `<span class="alson">+${n.also.length} nguồn khác</span>` : ""}</div>
+${n.also?.length ? `<details class="more-src"><summary>+${n.also.length} nguồn khác cùng đưa tin</summary><ul>${n.also.map(a => `<li><a ${ext(a.url)}>${esc(a.title)}${NT}</a><small>${srcTag(a.source)}</small></li>`).join("")}</ul></details>` : ""}
 </div></article>`;
   }
 

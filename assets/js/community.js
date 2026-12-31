@@ -106,6 +106,7 @@ function start(CM, STATUS) {
     return dd <= 1 ? "Hôm qua" : dd + " ngày trước";
   }
   const srcName = k => SRC[k]?.name || k;
+  const srcTag = k => `<span class="srcb" data-src="${esc(k)}">${esc(srcName(k))}</span>`;
   const sigName = k => SIG[k]?.name || k;
   const SIGS = [["", "Tất cả"], ["problem", sigName("problem")], ["idea", sigName("idea")]];
   const DAYS = [[7, "7 ngày"], [30, "30 ngày"], [90, "90 ngày"]];
@@ -244,7 +245,7 @@ ${delta(t)}${spark(t.weeks || [])}
 <div><div class="tags">${sl}${n.groups.map(g => `<button type="button" class="tag" data-g="${esc(g)}" aria-pressed="${st.groups.has(g)}"><span class="sr">Lọc nhóm </span>${esc(GNAME[g] || g)}</button>`).join("")}</div>
 <h3><a ${ext(n.url)} data-read="${esc(n.id)}">${hl(n.title)}${RD}</a></h3>
 ${n.summary ? `<p>${hl(n.summary)}</p>` : ""}
-<div class="by"><strong>${esc(srcName(n.source))}</strong>${n.author ? `<span class="au">${esc(n.author)}</span>` : ""}<a ${ext(n.url)} tabindex="-1" aria-hidden="true">Mở thread ${ARR}</a>
+<div class="by">${srcTag(n.source)}${n.author ? `<span class="au">${esc(n.author)}</span>` : ""}<a ${ext(n.url)} tabindex="-1" aria-hidden="true">Mở thread ${ARR}</a>
 <button type="button" class="save" data-save="${esc(n.id)}" aria-pressed="${saved}"><span class="st" aria-hidden="true">${saved ? "★" : "☆"}</span><span class="sl">${saved ? "Đã lưu" : "Lưu ý tưởng"}</span></button></div>
 </div></article>`;
   }
