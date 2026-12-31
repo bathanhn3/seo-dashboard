@@ -17,6 +17,10 @@ on:
         description: "Lấy lại số biến động ngay (bỏ qua giới hạn 3 giờ)"
         type: boolean
         default: false
+      brand_colors:
+        description: "Dò màu thương hiệu của các nguồn tin (chỉ in log)"
+        type: boolean
+        default: false
       discover_volatility:
         description: "Chỉ dò trang công cụ biến động, in log, không ghi dữ liệu (id cách nhau dấu phẩy, hoặc all)"
         type: string
@@ -63,6 +67,15 @@ jobs:
         if: ${{ !inputs.skip_fetch }}
         continue-on-error: true   # lỗi ở đây không chặn tin tức; trang Cộng đồng giữ dữ liệu cũ
         run: python scripts/build_community.py
+
+      - name: Dò màu thương hiệu nguồn tin (chỉ in log)
+        if: ${{ inputs.brand_colors }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python scripts/brand_colors.py
 
       - name: Dò trang công cụ biến động (chỉ in log)
         if: ${{ inputs.discover_volatility != '' && inputs.discover_volatility != null }}
